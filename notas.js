@@ -1,4 +1,4 @@
-const DISCORD_URL = "https://discord.gg/qzZTZuSeXV";
+const DISCORD_URL = "https://discord.gg/Xc8qsedcmc";
 const botoes = document.querySelectorAll("[data-lang]");
 const menu = document.querySelector(".menu-btn");
 const nav = document.querySelector(".nav");
