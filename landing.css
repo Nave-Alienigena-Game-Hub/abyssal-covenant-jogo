@@ -89,10 +89,11 @@ h1,h2,h3{font-family:"Red Hat Display",sans-serif;font-weight:700;text-wrap:bala
   border:1px solid rgba(110,224,210,.35);border-radius:999px;padding:.35rem .75rem;
 }
 .hero h1{margin:1.1rem 0 0}
-.hero-marca{position:relative;z-index:1;transform:translate3d(0,0,0);will-change:transform,opacity}
+.hero-marca{position:relative;z-index:1;transform:translate3d(0,0,0);will-change:transform}
 .hero h1 img{width:min(28rem,86vw);mix-blend-mode:lighten;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55))}
 .hero .frase,.hero .acoes,.hero .nota,.hero .selo{position:relative;z-index:2}
-.hero .frase{margin:3.2rem 0 0;font-size:clamp(1.2rem,2.4vw,1.55rem);line-height:1.4;max-width:32rem;color:var(--osso)}
+.hero .frase,.hero .acoes,.hero .nota{will-change:opacity}
+.hero .frase{margin:1.1rem 0 0;font-size:clamp(1.2rem,2.4vw,1.55rem);line-height:1.4;max-width:32rem;color:var(--osso)}
 .acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
@@ -284,7 +285,7 @@ dialog .fecha{position:absolute;right:.7rem;top:.7rem;z-index:1;min-height:3rem}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .hero-fundo,.hero-marca,.heroi img,.quadro img,.luz{transition:none;transform:none;animation:none}
-  .hero-marca{opacity:1;will-change:auto}
+  .hero-marca,.hero .frase,.hero .acoes,.hero .nota{opacity:1;will-change:auto}
   .luz{opacity:1}
   #nevoa{display:none}
 }
