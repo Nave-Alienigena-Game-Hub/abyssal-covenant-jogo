@@ -28,15 +28,16 @@ if (menu && nav) {
     const aberto = nav.classList.toggle("aberto");
     menu.setAttribute("aria-expanded", String(aberto));
   });
-  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+  const fecharMenu = () => {
     nav.classList.remove("aberto");
     menu.setAttribute("aria-expanded", "false");
-  }));
-  addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      nav.classList.remove("aberto");
-      menu.setAttribute("aria-expanded", "false");
-    }
+  };
+  nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", fecharMenu));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") fecharMenu(); });
+  addEventListener("click", (e) => {
+    if (!nav.classList.contains("aberto")) return;
+    if (nav.contains(e.target) || menu.contains(e.target)) return;
+    fecharMenu();
   });
 }
 
