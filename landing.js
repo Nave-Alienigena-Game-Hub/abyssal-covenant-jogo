@@ -325,11 +325,53 @@ function nevoa() {
 
 function paralaxe() {
   const fundo = $(".hero-fundo");
-  if (!fundo || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  addEventListener("scroll", () => {
-    const y = Math.min(scrollY, innerHeight);
-    fundo.style.transform = `scale(1.08) translate3d(0, ${y * 0.18}px, 0)`;
-  }, { passive: true });
+  const hero = $(".hero");
+  if (!fundo || !hero) return;
+  const reduzir = matchMedia("(prefers-reduced-motion: reduce)");
+  const estreito = matchMedia("(max-width: 720px)");
+  let pedido = 0;
+
+  const parado = () => reduzir.matches || estreito.matches;
+
+  const enquadrar = () => {
+    if (parado()) {
+      fundo.style.backgroundSize = "";
+      fundo.style.height = "";
+      fundo.style.transform = "translate3d(0,0,0)";
+      return;
+    }
+    const folga = Math.round(innerHeight * 0.16);
+    const escala = Math.max(innerWidth / 1920, (innerHeight + folga) / 1080);
+    fundo.style.height = `${innerHeight + folga}px`;
+    fundo.style.backgroundSize = `${Math.ceil(1920 * escala)}px ${Math.ceil(1080 * escala)}px`;
+  };
+
+  const aplicar = () => {
+    pedido = 0;
+    if (parado()) {
+      fundo.style.transform = "translate3d(0,0,0)";
+      return;
+    }
+    const folga = Math.round(innerHeight * 0.16);
+    const y = Math.min(Math.max(scrollY, 0), hero.offsetHeight);
+    const desloca = Math.min(folga, y * 0.18);
+    fundo.style.transform = `translate3d(0, ${-desloca}px, 0)`;
+  };
+
+  const pedir = () => {
+    if (!pedido) pedido = requestAnimationFrame(aplicar);
+  };
+
+  const atualizar = () => {
+    enquadrar();
+    aplicar();
+  };
+
+  atualizar();
+  addEventListener("scroll", pedir, { passive: true });
+  addEventListener("resize", atualizar);
+  reduzir.addEventListener("change", atualizar);
+  estreito.addEventListener("change", atualizar);
 }
 
 function revelar() {

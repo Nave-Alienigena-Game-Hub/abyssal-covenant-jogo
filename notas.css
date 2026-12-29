@@ -43,11 +43,10 @@ h1,h2{font-family:"Red Hat Display",sans-serif;font-weight:700;text-wrap:balance
 .nav{display:flex;align-items:center;gap:1.15rem}
 .nav a{color:var(--osso);text-decoration:none;font-size:1rem;min-height:3rem;display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0}
 .nav a:hover,.nav a[aria-current]{color:var(--ouro)}
-.idioma{display:flex;align-items:center;border:1px solid var(--linha);border-radius:999px;overflow:hidden}
-.idioma-nome{padding:0 .55rem 0 .75rem;color:var(--nevoa);font:700 .78rem/1 system-ui,sans-serif;letter-spacing:.04em}
-.idioma button{background:transparent;color:var(--nevoa);border:0;min-width:3rem;min-height:3rem;padding:.55rem .8rem;cursor:pointer;font:700 .9rem/1 system-ui,sans-serif;letter-spacing:.04em}
-.idioma-curto{display:none}
+.idioma{display:flex;align-items:center;border:1px solid var(--linha);border-radius:999px;overflow:hidden;flex-shrink:0}
+.idioma button{background:transparent;color:var(--nevoa);border:0;min-width:3rem;min-height:3rem;padding:.55rem .75rem;cursor:pointer;font:700 .82rem/1 system-ui,sans-serif;letter-spacing:.06em}
 .idioma button[aria-pressed="true"]{background:var(--ouro);color:#1a1206}
+.idioma button:focus-visible{outline:3px solid var(--ouro-claro);outline-offset:-3px;position:relative;z-index:1}
 .menu-btn{display:none;align-items:center;justify-content:center;min-height:3rem;min-width:4.5rem;background:transparent;border:1px solid var(--linha);color:var(--osso);padding:.55rem .9rem;cursor:pointer}
 
 .notas{padding:3.2rem 0 4rem}
@@ -88,10 +87,6 @@ html[lang="en"] [data-pt],html[lang="pt-BR"] [data-en]{display:none}
 @media (max-width:720px){
   .menu-btn{display:inline-flex}
   .topo-acoes{gap:.45rem}
-  .idioma-nome{display:none}
-  .idioma button{padding:.55rem .7rem;font-size:.9rem}
-  .idioma-longo{display:none}
-  .idioma-curto{display:inline}
   .nav{display:none;position:absolute;left:1rem;right:1rem;top:4.6rem;flex-direction:column;align-items:stretch;gap:.2rem;padding:.7rem;background:rgba(7,11,20,.96);border:1px solid var(--linha);border-radius:.8rem}
   .nav.aberto{display:flex}
   .nav a{padding:.35rem .4rem}
