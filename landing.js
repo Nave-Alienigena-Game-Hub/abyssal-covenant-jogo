@@ -46,6 +46,8 @@ const TEXTOS = {
     a2s: "Segundo caminho",
     a2t: "A ilha ou a floresta",
     a2p: "Depois das ruínas, o grupo escolhe a ilha ou a floresta.",
+    a2f: "A floresta",
+    a2i: "A ilha",
     a3s: "Terceiro caminho",
     a3t: "A Nave",
     a3p: "O último lugar, com luz fria e o fim da descida.",
@@ -122,6 +124,8 @@ const TEXTOS = {
     a2s: "Second path",
     a2t: "The island or the forest",
     a2p: "After the ruins, the group chooses the island or the forest.",
+    a2f: "The forest",
+    a2i: "The island",
     a3s: "Third path",
     a3t: "The Ship",
     a3p: "The last place, with cold light and the end of the way down.",
@@ -158,8 +162,8 @@ const TEXTOS = {
 };
 
 const GALERIA = {
-  pt: ["Combate", "Pacto", "Mercado", "Cartas", "Ruínas", "Menu"],
-  en: ["Combat", "Pact", "Market", "Cards", "Ruins", "Menu"]
+  pt: ["Combate", "Pacto", "Mercado", "Cartas", "Mapa", "Menu"],
+  en: ["Combat", "Pact", "Market", "Cards", "Map", "Menu"]
 };
 
 const HEROIS = {
