@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abyssal Covenant — desça ao Abismo</title>
-<meta name="description" content="Roguelike de construção de baralho. Seis heróis, três atos, sozinho ou em grupo de 2 a 5.">
+<title>Abyssal Covenant — um jogo de cartas e aventura</title>
+<meta name="description" content="Um jogo de cartas para jogar sozinho ou com amigos.">
 <meta property="og:title" content="Abyssal Covenant">
-<meta property="og:description" content="Monte o baralho, escolha o caminho e desça ao Abismo. Sozinho ou com até 4 aliados.">
+<meta property="og:description" content="Escolha as cartas e desça, sozinho ou com amigos.">
 <meta property="og:image" content="https://nave-alienigena-game-hub.github.io/abyssal-covenant-jogo/img/capa-steam.jpg">
 <meta property="og:url" content="https://nave-alienigena-game-hub.github.io/abyssal-covenant-jogo/">
 <meta name="theme-color" content="#070b14">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="landing.css?v=4">
+<link rel="stylesheet" href="landing.css?v=5">
 </head>
 <body>
 <a class="pular" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
@@ -31,7 +31,7 @@
       <a href="#herois" data-i18n="navHeroes">Heróis</a>
       <a href="#atos" data-i18n="navActs">Atos</a>
       <a href="#midia" data-i18n="navMedia">Mídia</a>
-      <a href="atualizacoes.html" data-i18n="navNotes">Notas</a>
+      <a href="atualizacoes.html" data-i18n="navNotes">Novidades</a>
       <div class="idioma" role="group" data-i18n-aria="lang" aria-label="Idioma">
         <button type="button" data-lang="pt" aria-pressed="true">PT</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -49,76 +49,76 @@
       <div class="hero-conteudo">
         <p class="selo" data-i18n="kicker">Em breve na Steam</p>
         <h1 id="titulo-hero"><img src="img/logo-abyssal.webp" width="920" height="619" alt="Abyssal Covenant"></h1>
-        <p class="frase" data-i18n="tagline">Monte o baralho, escolha o caminho e desça. Sozinho, ou com até quatro aliados.</p>
+        <p class="frase" data-i18n="tagline">Escolha as cartas e desça, sozinho ou com amigos.</p>
         <div class="acoes">
-          <a class="btn btn-ouro" data-steam href="#steam"><span data-steam-label>Lista de desejos na Steam</span></a>
-          <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar a versão de teste</a>
+          <a class="btn btn-ouro" data-steam href="#steam"><span data-steam-label>Steam em breve</span></a>
+          <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar agora</a>
         </div>
-        <p class="nota" id="nota-steam">A página da loja ainda não tem endereço público. Enquanto isso, a versão de teste 68 continua aberta para Windows.</p>
+        <p class="nota" id="nota-steam">A loja ainda não abriu. Você já pode jogar no computador.</p>
       </div>
     </div>
-    <a class="desce" href="#jogo" data-i18n="scroll">Descer</a>
+    <a class="desce" href="#jogo" data-i18n="scroll">Ver o jogo</a>
   </section>
 
   <div class="faixa">
     <div class="largura fatos">
       <div><b>6</b><span data-i18n="factHeroes">heróis</span></div>
-      <div><b>3</b><span data-i18n="factActs">atos</span></div>
-      <div><b>1–5</b><span data-i18n="factCoop">jogadores</span></div>
-      <div><b>Run</b><span data-i18n="factGenre">cartas e ruína</span></div>
+      <div><b>3</b><span data-i18n="factActs">caminhos</span></div>
+      <div><b>1–5</b><span data-i18n="factCoop">pessoas</span></div>
+      <div><b>Jogo</b><span data-i18n="factGenre">cartas e aventura</span></div>
     </div>
   </div>
 
   <section id="jogo">
     <div class="largura">
-      <p class="kicker luz" data-i18n="pitchKicker">O pacto</p>
-      <h2 class="luz" data-i18n="pitchTitle">O inimigo anuncia o golpe. Você responde com a mão.</h2>
-      <p class="lead luz" data-i18n="pitchLead">Abyssal Covenant é um roguelike de construção de baralho em fantasia sombria. Cada luta mostra a intenção do inimigo. Cada caminho cobra um preço. Cada pacto pode salvar a partida ou afundar o grupo.</p>
+      <p class="kicker luz" data-i18n="pitchKicker">Como se joga</p>
+      <h2 class="luz" data-i18n="pitchTitle">Veja o golpe do inimigo e responda com suas cartas.</h2>
+      <p class="lead luz" data-i18n="pitchLead">Um jogo de cartas e aventura, sozinho ou com amigos.</p>
       <div class="grade-3">
-        <article class="carta-info luz"><h3 data-i18n="f1t">Baralho que muda na descida</h3><p data-i18n="f1p">Cartas, relíquias, poções e eventos entram na run. O que você guarda no fim de uma luta decide a próxima.</p></article>
-        <article class="carta-info luz"><h3 data-i18n="f2t">Três atos, um mapa novo</h3><p data-i18n="f2p">O caminho se ramifica a cada partida. Combate, elite, loja, fogueira, baú e salas desconhecidas até o chefe.</p></article>
-        <article class="carta-info luz"><h3 data-i18n="f3t">Sozinho ou em grupo</h3><p data-i18n="f3p">De 2 a 5 jogadores. No mapa, o caminho vai a voto. Na luta, o grupo age junto e só cai quando todos caem.</p></article>
+        <article class="carta-info luz"><h3 data-i18n="f1t">Cartas novas a cada luta</h3><p data-i18n="f1p">Depois da luta, escolha uma carta para a próxima.</p></article>
+        <article class="carta-info luz"><h3 data-i18n="f2t">Três caminhos até o fim</h3><p data-i18n="f2p">O mapa muda, com lutas, lojas e surpresas até o chefe.</p></article>
+        <article class="carta-info luz"><h3 data-i18n="f3t">Sozinho ou com amigos</h3><p data-i18n="f3p">Jogue sozinho ou com amigos, escolhendo o caminho juntos.</p></article>
       </div>
     </div>
   </section>
 
   <section id="herois">
     <div class="largura">
-      <p class="kicker luz" data-i18n="heroesKicker">Os seis</p>
-      <h2 class="luz" data-i18n="heroesTitle">Cada herói desce com outro pacto.</h2>
-      <p class="lead luz" data-i18n="heroesLead">Toque em um herói para ler o que ele faz na luta. Dá para repetir herói no grupo.</p>
+      <p class="kicker luz" data-i18n="heroesKicker">Os heróis</p>
+      <h2 class="luz" data-i18n="heroesTitle">Cada herói joga de um jeito.</h2>
+      <p class="lead luz" data-i18n="heroesLead">Toque em um herói para ver como ele joga.</p>
       <div class="grade-herois">
         <button class="heroi luz" type="button" data-heroi="carrasco" aria-pressed="true">
           <img src="img/heroes/carrasco.webp" width="1280" height="720" alt="">
-          <div class="heroi-corpo"><h3>O Carrasco</h3><p class="papel">Fratura e sentença</p><p>Troca a própria vida por força e deixa o inimigo marcado. Executor de um pacto cinzento, com o cutelo sempre à frente.</p></div>
+          <div class="heroi-corpo"><h3>O Carrasco</h3><p class="papel">Força</p><p>Luta com força e deixa o inimigo marcado.</p></div>
         </button>
         <button class="heroi luz" type="button" data-heroi="sanguinario" aria-pressed="false">
           <img src="img/heroes/sanguinario.webp" width="1280" height="720" alt="">
-          <div class="heroi-corpo"><h3>O Sanguinário</h3><p class="papel">Sangue</p><p>Guarda sangue e gasta em golpes e defesas fortes.</p></div>
+          <div class="heroi-corpo"><h3>O Sanguinário</h3><p class="papel">Sangue</p><p>Guarda força para golpes e defesas fortes.</p></div>
         </button>
         <button class="heroi luz" type="button" data-heroi="extraterrestre" aria-pressed="false">
           <img src="img/heroes/extraterrestre.webp" width="1280" height="720" alt="">
-          <div class="heroi-corpo"><h3>O Extraterrestre</h3><p class="papel">Previsão</p><p>Lê o golpe antes dele cair.</p></div>
+          <div class="heroi-corpo"><h3>O Extraterrestre</h3><p class="papel">Olhar à frente</p><p>Tenta ver o golpe antes dele chegar.</p></div>
         </button>
         <button class="heroi luz" type="button" data-heroi="elementalista" aria-pressed="false">
           <img src="img/heroes/elementalista.webp" width="1280" height="720" alt="">
-          <div class="heroi-corpo"><h3>A Elementalista</h3><p class="papel">Os quatro elementos</p><p>Uma carta prepara. A seguinte transforma.</p></div>
+          <div class="heroi-corpo"><h3>A Elementalista</h3><p class="papel">Quatro forças</p><p>Usa água, fogo, terra e vento nas cartas.</p></div>
         </button>
         <button class="heroi luz" type="button" data-heroi="ninja" aria-pressed="false">
           <img src="img/heroes/ninja.webp" width="1280" height="720" alt="">
-          <div class="heroi-corpo"><h3>O Ninja</h3><p class="papel">Combo</p><p>Cada carta jogada sobe o combo.</p></div>
+          <div class="heroi-corpo"><h3>O Ninja</h3><p class="papel">Sequência</p><p>Cada carta jogada deixa a próxima mais forte.</p></div>
         </button>
         <button class="heroi luz" type="button" data-heroi="contramestre" aria-pressed="false">
           <img src="img/heroes/contramestre.webp" width="1280" height="720" alt="">
-          <div class="heroi-corpo"><h3>O Contramestre</h3><p class="papel">Oferenda</p><p>Descarta para agradar o chefinho.</p></div>
+          <div class="heroi-corpo"><h3>O Contramestre</h3><p class="papel">Presente</p><p>Entrega cartas para ganhar a ajuda do papagaio.</p></div>
         </button>
       </div>
       <article class="ficha luz" aria-live="polite">
         <img id="ficha-img" src="img/heroes/carrasco.webp" width="1280" height="720" alt="O Carrasco">
         <div>
-          <p class="kicker" id="ficha-papel">Fratura e sentença</p>
+          <p class="kicker" id="ficha-papel">Força</p>
           <h3 id="ficha-nome">O Carrasco</h3>
-          <p id="ficha-texto">Troca a própria vida por força e deixa o inimigo marcado. Executor de um pacto cinzento, com o cutelo sempre à frente.</p>
+          <p id="ficha-texto">Luta com força e deixa o inimigo marcado.</p>
         </div>
       </article>
     </div>
@@ -126,13 +126,13 @@
 
   <section id="atos">
     <div class="largura">
-      <p class="kicker luz" data-i18n="actsKicker">A descida</p>
-      <h2 class="luz" data-i18n="actsTitle">Das ruínas afogadas até a nave.</h2>
-      <p class="lead luz" data-i18n="actsLead">A campanha atravessa três atos. O que parece maldição, aos poucos, mostra outra origem.</p>
+      <p class="kicker luz" data-i18n="actsKicker">A aventura</p>
+      <h2 class="luz" data-i18n="actsTitle">Das ruínas até a nave.</h2>
+      <p class="lead luz" data-i18n="actsLead">Três lugares, cada um com suas lutas e seu chefe.</p>
       <div class="grade-atos">
-        <article class="ato luz"><img src="img/acts/ato1.webp" width="1400" height="788" alt=""><div><small data-i18n="a1s">Ato I</small><h3 data-i18n="a1t">Ruínas Afogadas</h3><p data-i18n="a1p">Catacumbas, água parada e o primeiro contato. As três primeiras lutas ensinam o preço de cada carta.</p></div></article>
-        <article class="ato luz"><img src="img/acts/ato2.webp" width="1400" height="788" alt=""><div><small data-i18n="a2s">Ato II</small><h3 data-i18n="a2t">Floresta Amaldiçoada</h3><p data-i18n="a2p">Raízes, pedra partida e uma ilha de destroços. A transformação deixa de ser só rumor.</p></div></article>
-        <article class="ato luz"><img src="img/acts/ato3.webp" width="1400" height="788" alt=""><div><small data-i18n="a3s">Ato III</small><h3 data-i18n="a3t">A Nave</h3><p data-i18n="a3p">O fundo do pacto. Arquitetura antiga, luz fria e o que esperava debaixo do mundo.</p></div></article>
+        <article class="ato luz"><img src="img/acts/ato1.webp" width="1400" height="788" alt=""><div><small data-i18n="a1s">Primeiro caminho</small><h3 data-i18n="a1t">Ruínas Afogadas</h3><p data-i18n="a1p">Aqui você aprende a jogar, luta após luta.</p></div></article>
+        <article class="ato luz"><img src="img/acts/ato2.webp" width="1400" height="788" alt=""><div><small data-i18n="a2s">Segundo caminho</small><h3 data-i18n="a2t">A ilha ou a floresta</h3><p data-i18n="a2p">Depois das ruínas, o grupo escolhe a ilha ou a floresta.</p></div></article>
+        <article class="ato luz"><img src="img/acts/ato3.webp" width="1400" height="788" alt=""><div><small data-i18n="a3s">Terceiro caminho</small><h3 data-i18n="a3t">A Nave</h3><p data-i18n="a3p">O último lugar, com luz fria e o fim da descida.</p></div></article>
       </div>
     </div>
   </section>
@@ -140,12 +140,12 @@
   <section id="midia">
     <div class="largura">
       <p class="kicker luz" data-i18n="mediaKicker">Do jogo</p>
-      <h2 class="luz" data-i18n="mediaTitle">A mesa, a luta e o mercado.</h2>
-      <p class="lead luz" data-i18n="mediaLead">Capturas da versão atual. O trailer entra neste espaço quando o vídeo estiver publicado.</p>
+      <h2 class="luz" data-i18n="mediaTitle">Veja como é jogar.</h2>
+      <p class="lead luz" data-i18n="mediaLead">Fotos do jogo, e o vídeo quando estiver pronto.</p>
       <div class="galeria">
         <button class="quadro luz" type="button" data-full="img/media/combate.webp"><img src="img/media/combate.webp" width="1400" height="788" alt="Luta no cemitério, com o Carrasco e a mão de cartas"><span>Combate</span></button>
         <button class="quadro luz" type="button" data-full="img/media/pacto.webp"><img src="img/media/pacto.webp" width="1400" height="788" alt="O barqueiro oferece três pactos no Ato 1"><span>Pacto</span></button>
-        <button class="quadro luz" type="button" data-full="img/media/loja.webp"><img src="img/media/loja.webp" width="1400" height="788" alt="Mercado do Abismo, com cartas, relíquias e poções"><span>Mercado</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/loja.webp"><img src="img/media/loja.webp" width="1400" height="788" alt="Loja do jogo, com cartas, itens especiais e poções"><span>Mercado</span></button>
         <button class="quadro luz" type="button" data-full="img/media/cartas.webp"><img src="img/media/cartas.webp" width="1400" height="788" alt="Recompensa de cartas do Ninja"><span>Cartas</span></button>
         <button class="quadro luz" type="button" data-full="img/media/mapa.webp"><img src="img/media/mapa.webp" width="1400" height="782" alt="Catedral sobre as ruínas afogadas"><span>Ruínas</span></button>
         <button class="quadro luz" type="button" data-full="img/media/menu.webp"><img src="img/media/menu.webp" width="1280" height="720" alt="Menu principal do Abyssal Covenant"><span>Menu</span></button>
@@ -157,25 +157,25 @@
   <section id="jogar">
     <div class="largura duas">
       <div>
-        <p class="kicker luz" data-i18n="playKicker">Versão de teste</p>
-        <h2 class="luz" data-i18n="playTitle">A descida já está aberta no Windows.</h2>
+        <p class="kicker luz" data-i18n="playKicker">Jogar agora</p>
+        <h2 class="luz" data-i18n="playTitle">Você já pode jogar agora no computador.</h2>
         <ol class="passos">
-          <li><strong data-i18n="step1">Baixe o launcher</strong><span data-i18n="step1p">Se o Windows avisar que não conhece o programa, use Mais informações e Executar assim mesmo.</span></li>
-          <li><strong data-i18n="step2">Instale e jogue</strong><span data-i18n="step2p">O launcher atualiza o jogo sozinho. Prefere o arquivo direto? Baixe o zip.</span></li>
-          <li><strong data-i18n="step3">Chame o grupo</strong><span data-i18n="step3p">No menu, abra o modo coop. Quem cria a sala manda o código.</span></li>
+          <li><strong data-i18n="step1">Baixe o jogo</strong><span data-i18n="step1p">Se o computador pedir, confirme para conseguir abrir o jogo.</span></li>
+          <li><strong data-i18n="step2">Abra e jogue</strong><span data-i18n="step2p">O jogo se instala e se atualiza sozinho, para você só jogar.</span></li>
+          <li><strong data-i18n="step3">Chame os amigos</strong><span data-i18n="step3p">No menu, chame os amigos e passe o código da sala.</span></li>
         </ol>
         <div class="acoes">
-          <a class="btn btn-ouro" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar a versão de teste</a>
-          <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalCovenant-Windows.zip" data-i18n="zip">Baixar o zip</a>
+          <a class="btn btn-ouro" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar agora</a>
+          <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalCovenant-Windows.zip" data-i18n="zip">Baixar o jogo</a>
         </div>
       </div>
       <aside class="caixa luz">
         <h3 data-i18n="know">Bom saber</h3>
         <dl>
           <dt data-i18n="req">O computador precisa</dt>
-          <dd data-i18n="reqp">Windows de 64 bits, internet e espaço para o jogo, que passa de 900 MB nesta versão de teste.</dd>
-          <dt data-i18n="host">Quem cria a sala</dt>
-          <dd data-i18n="hostp">Se essa pessoa fechar o jogo, a partida termina. Quem cai pode voltar com o mesmo convite.</dd>
+          <dd data-i18n="reqp">Um computador, internet e espaço livre.</dd>
+          <dt data-i18n="host">Quem abre a sala</dt>
+          <dd data-i18n="hostp">Quem sair pode voltar com o mesmo convite.</dd>
         </dl>
       </aside>
     </div>
@@ -183,34 +183,31 @@
 
   <section id="imprensa">
     <div class="largura">
-      <p class="kicker luz" data-i18n="pressKicker">Imprensa</p>
-      <h2 class="luz" data-i18n="pressTitle">Material para quem for cobrir o lançamento.</h2>
-      <p class="lead luz" data-i18n="pressLead">Logo, capturas e esta página. O kit completo e o contato de imprensa entram quando o dono publicar.</p>
+      <p class="kicker luz" data-i18n="pressKicker">Para a imprensa</p>
+      <h2 class="luz" data-i18n="pressTitle">Fotos e logo para quem quiser falar do jogo.</h2>
+      <p class="lead luz" data-i18n="pressLead">O logo e as fotos já estão aqui para você usar.</p>
       <div class="acoes">
         <a class="btn btn-linha" href="img/logo-abyssal.webp" download data-i18n="pressLogo">Baixar o logo</a>
-        <a class="btn btn-linha" href="#midia" data-i18n="pressShot">Ver as capturas</a>
+        <a class="btn btn-linha" href="#midia" data-i18n="pressShot">Ver as fotos</a>
       </div>
     </div>
   </section>
 
   <section class="fecho" id="steam">
-    <h2 data-i18n="closeTitle">O Abismo está aberto.</h2>
-    <p data-i18n="closeLead">Coloque o jogo na lista de desejos. A descida começa quando a porta da Steam abrir.</p>
+    <h2 data-i18n="closeTitle">A aventura está quase aí.</h2>
+    <p data-i18n="closeLead">Guarde o jogo na lista da Steam para não perder a abertura.</p>
     <div class="acoes">
-      <a class="btn btn-ouro" data-steam href="#steam"><span data-steam-label>Lista de desejos na Steam</span></a>
-      <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar a versão de teste</a>
+      <a class="btn btn-ouro" data-steam href="#steam"><span data-steam-label>Steam em breve</span></a>
+      <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar agora</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="largura rodape">
-    <div class="credito">
-      <p data-i18n="footer">Um jogo de Guilherme Faccioli e Paulo Serra.</p>
-      <p>© 2026 Nave Alienigena Gaming Hub</p>
-    </div>
+    <p>© 2026 Nave Alienigena Gaming Hub</p>
     <nav aria-label="Rodapé">
-      <a href="atualizacoes.html" data-i18n="navNotes">Notas</a>
+      <a href="atualizacoes.html" data-i18n="navNotes">Novidades</a>
       <a href="https://github.com/Nave-Alienigena-Game-Hub/abyssal-covenant-jogo">GitHub</a>
     </nav>
   </div>
@@ -221,6 +218,6 @@
   <img id="lupa-img" alt="">
 </dialog>
 
-<script src="landing.js?v=2"></script>
+<script src="landing.js?v=6"></script>
 </body>
 </html>

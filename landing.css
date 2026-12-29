@@ -171,8 +171,7 @@ h2{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.05;color:var(--ouro-claro)}
 .fecho .acoes{justify-content:center}
 
 footer{padding:2rem 0 2.6rem;color:var(--nevoa);border-top:1px solid var(--linha)}
-.rodape{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.credito{display:grid;gap:.25rem}
+.rodape{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
 .rodape nav{display:flex;gap:1rem;flex-wrap:wrap}
 .rodape a{color:var(--nevoa);text-decoration:none}
 .rodape a:hover{color:var(--ouro)}
