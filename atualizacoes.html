@@ -13,26 +13,29 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="notas.css?v=4">
+<link rel="stylesheet" href="notas.css?v=6">
 </head>
 <body>
 <a class="pular" href="#conteudo"><span data-pt>Ir para o conteúdo</span><span data-en>Skip to content</span></a>
 
 <header class="topo">
   <div class="largura topo-inner">
-    <a class="marca" href="./">
+    <a class="marca" href="./" aria-label="Abyssal Covenant">
       <img src="img/logo-abyssal.webp" width="920" height="619" alt="">
       <span>Abyssal Covenant</span>
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span data-pt>Menu</span><span data-en>Menu</span></button>
-    <nav class="nav" id="nav" aria-label="Principal">
-      <a href="./"><span data-pt>O jogo</span><span data-en>The game</span></a>
-      <a href="atualizacoes.html" aria-current="page"><span data-pt>Novidades</span><span data-en>What's new</span></a>
+    <div class="topo-acoes">
       <div class="idioma" role="group" aria-label="Idioma">
-        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <span class="idioma-nome"><span data-pt>Idioma</span><span data-en>Language</span></span>
+        <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português"><span class="idioma-longo">Português</span><span class="idioma-curto">PT</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="idioma-longo">English</span><span class="idioma-curto">EN</span></button>
       </div>
-    </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span data-pt>Menu</span><span data-en>Menu</span></button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="./"><span data-pt>O jogo</span><span data-en>The game</span></a>
+        <a href="atualizacoes.html" aria-current="page"><span data-pt>Novidades</span><span data-en>What's new</span></a>
+      </nav>
+    </div>
   </div>
 </header>
 
@@ -171,11 +174,15 @@
     <p>© 2026 Nave Alienigena Gaming Hub</p>
     <nav aria-label="Rodapé">
       <a href="./"><span data-pt>O jogo</span><span data-en>The game</span></a>
+      <a href="./#jogar"><span data-pt>Baixar a versão de teste</span><span data-en>Download the test version</span></a>
+      <a href="./#imprensa"><span data-pt>Para a imprensa</span><span data-en>For the press</span></a>
       <a href="https://github.com/Nave-Alienigena-Game-Hub/abyssal-covenant-jogo">GitHub</a>
     </nav>
   </div>
 </footer>
 
-<script src="notas.js?v=2"></script>
+<button class="voltar-topo" type="button" id="voltar-topo" hidden aria-label="Voltar ao topo"><span data-pt>Voltar ao topo</span><span data-en>Back to top</span></button>
+
+<script src="notas.js?v=3"></script>
 </body>
 </html>

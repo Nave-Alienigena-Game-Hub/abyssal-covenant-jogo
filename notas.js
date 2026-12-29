@@ -5,6 +5,8 @@ const nav = document.querySelector(".nav");
 function aplicar(lang) {
   document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
   document.title = lang === "en" ? "What's new in Abyssal Covenant" : "Novidades do Abyssal Covenant";
+  const topoBtn = document.querySelector("#voltar-topo");
+  if (topoBtn) topoBtn.setAttribute("aria-label", lang === "en" ? "Back to top" : "Voltar ao topo");
   botoes.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang)));
   localStorage.setItem("abyssal-lang", lang);
 }
@@ -23,4 +25,20 @@ if (menu && nav) {
     nav.classList.remove("aberto");
     menu.setAttribute("aria-expanded", "false");
   }));
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      nav.classList.remove("aberto");
+      menu.setAttribute("aria-expanded", "false");
+    }
+  });
+}
+
+const topo = document.querySelector("#voltar-topo");
+if (topo) {
+  const atualizar = () => { topo.hidden = scrollY < 700; };
+  atualizar();
+  addEventListener("scroll", atualizar, { passive: true });
+  topo.addEventListener("click", () => {
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
 }

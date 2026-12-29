@@ -14,29 +14,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="landing.css?v=9">
+<link rel="preload" href="img/menu-abismo.webp" as="image">
+<link rel="preload" href="img/logo-abyssal.webp" as="image">
+<link rel="stylesheet" href="landing.css?v=11">
 </head>
 <body>
 <a class="pular" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
 
 <header class="topo">
   <div class="largura topo-inner">
-    <a class="marca" href="./">
-      <img src="img/logo-abyssal.webp" width="920" height="619" alt="">
+    <a class="marca" href="./" aria-label="Abyssal Covenant">
+      <img src="img/logo-abyssal.webp" width="920" height="619" alt="" decoding="async">
       <span>Abyssal Covenant</span>
     </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu">Menu</button>
-    <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#jogo" data-i18n="navGame">O jogo</a>
-      <a href="#herois" data-i18n="navHeroes">Heróis</a>
-      <a href="#atos" data-i18n="navActs">Atos</a>
-      <a href="#midia" data-i18n="navMedia">Mídia</a>
-      <a href="atualizacoes.html" data-i18n="navNotes">Novidades</a>
+    <div class="topo-acoes">
       <div class="idioma" role="group" data-i18n-aria="lang" aria-label="Idioma">
-        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <span class="idioma-nome" data-i18n="lang">Idioma</span>
+        <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português"><span class="idioma-longo">Português</span><span class="idioma-curto">PT</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><span class="idioma-longo">English</span><span class="idioma-curto">EN</span></button>
       </div>
-    </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu">Menu</button>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#jogo" data-i18n="navGame">O jogo</a>
+        <a href="#herois" data-i18n="navHeroes">Heróis</a>
+        <a href="#atos" data-i18n="navActs">Atos</a>
+        <a href="#midia" data-i18n="navMedia">Fotos</a>
+        <a href="atualizacoes.html" data-i18n="navNotes">Novidades</a>
+      </nav>
+    </div>
   </div>
 </header>
 
@@ -48,13 +53,13 @@
     <div class="largura">
       <div class="hero-conteudo">
         <p class="selo" data-i18n="kicker">Em breve na Steam</p>
-        <h1 id="titulo-hero"><img src="img/logo-abyssal.webp" width="920" height="619" alt="Abyssal Covenant"></h1>
+        <h1 id="titulo-hero"><img src="img/logo-abyssal.webp" width="920" height="619" alt="Abyssal Covenant" fetchpriority="high" decoding="async"></h1>
         <p class="frase" data-i18n="tagline">Escolha as cartas e desça, sozinho ou com amigos.</p>
         <div class="acoes">
           <a class="btn btn-ouro" data-steam href="#steam"><span data-steam-label>Steam em breve</span></a>
-          <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar agora</a>
+          <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Baixar a versão de teste</a>
         </div>
-        <p class="nota" id="nota-steam">A loja ainda não abriu. Você já pode jogar no computador.</p>
+        <p class="nota" id="nota-steam">A loja da Steam ainda não abriu. Você já pode baixar a versão de teste no Windows.</p>
       </div>
     </div>
     <a class="desce" href="#jogo" data-i18n="scroll">Ver o jogo</a>
@@ -89,32 +94,32 @@
       <p class="lead luz" data-i18n="heroesLead">Toque em um herói para ver como ele joga.</p>
       <div class="grade-herois">
         <button class="heroi luz" type="button" data-heroi="carrasco" aria-pressed="true">
-          <img src="img/heroes/carrasco.webp" width="1280" height="720" alt="">
+          <img src="img/heroes/carrasco.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
           <div class="heroi-corpo"><h3>O Carrasco</h3><p class="papel">Força</p><p>Luta com força e deixa o inimigo marcado.</p></div>
         </button>
         <button class="heroi luz" type="button" data-heroi="sanguinario" aria-pressed="false">
-          <img src="img/heroes/sanguinario.webp" width="1280" height="720" alt="">
+          <img src="img/heroes/sanguinario.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
           <div class="heroi-corpo"><h3>O Sanguinário</h3><p class="papel">Sangue</p><p>Guarda força para golpes e defesas fortes.</p></div>
         </button>
         <button class="heroi luz" type="button" data-heroi="extraterrestre" aria-pressed="false">
-          <img src="img/heroes/extraterrestre.webp" width="1280" height="720" alt="">
+          <img src="img/heroes/extraterrestre.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
           <div class="heroi-corpo"><h3>O Extraterrestre</h3><p class="papel">Olhar à frente</p><p>Tenta ver o golpe antes dele chegar.</p></div>
         </button>
         <button class="heroi luz" type="button" data-heroi="elementalista" aria-pressed="false">
-          <img src="img/heroes/elementalista.webp" width="1280" height="720" alt="">
+          <img src="img/heroes/elementalista.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
           <div class="heroi-corpo"><h3>A Elementalista</h3><p class="papel">Quatro forças</p><p>Usa água, fogo, terra e vento nas cartas.</p></div>
         </button>
         <button class="heroi luz" type="button" data-heroi="ninja" aria-pressed="false">
-          <img src="img/heroes/ninja.webp" width="1280" height="720" alt="">
+          <img src="img/heroes/ninja.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
           <div class="heroi-corpo"><h3>O Ninja</h3><p class="papel">Sequência</p><p>Cada carta jogada deixa a próxima mais forte.</p></div>
         </button>
         <button class="heroi luz" type="button" data-heroi="contramestre" aria-pressed="false">
-          <img src="img/heroes/contramestre.webp" width="1280" height="720" alt="">
+          <img src="img/heroes/contramestre.webp" width="1280" height="720" alt="" loading="lazy" decoding="async">
           <div class="heroi-corpo"><h3>O Contramestre</h3><p class="papel">Presente</p><p>Entrega cartas para ganhar a ajuda do papagaio.</p></div>
         </button>
       </div>
-      <article class="ficha luz" aria-live="polite">
-        <img id="ficha-img" src="img/heroes/carrasco.webp" width="1280" height="720" alt="O Carrasco">
+      <article class="ficha luz" id="ficha" aria-live="polite">
+        <img id="ficha-img" src="img/heroes/carrasco.webp" width="1280" height="720" alt="O Carrasco" loading="lazy" decoding="async">
         <div>
           <p class="kicker" id="ficha-papel">Força</p>
           <h3 id="ficha-nome">O Carrasco</h3>
@@ -130,21 +135,21 @@
       <h2 class="luz" data-i18n="actsTitle">Das ruínas até a nave.</h2>
       <p class="lead luz" data-i18n="actsLead">Três lugares, cada um com suas lutas e seu chefe.</p>
       <div class="grade-atos">
-        <article class="ato luz"><img src="img/acts/ato1.webp" width="1400" height="788" alt="Ruínas afogadas"><div><small data-i18n="a1s">Primeiro caminho</small><h3 data-i18n="a1t">Ruínas Afogadas</h3><p data-i18n="a1p">Aqui você aprende a jogar, luta após luta.</p></div></article>
+        <article class="ato luz"><img src="img/acts/ato1.webp" width="1400" height="788" alt="Ruínas afogadas" loading="lazy" decoding="async"><div><small data-i18n="a1s">Primeiro caminho</small><h3 data-i18n="a1t">Ruínas Afogadas</h3><p data-i18n="a1p">Aqui você aprende a jogar, luta após luta.</p></div></article>
         <article class="ato ato-par luz">
           <div class="ato-caminhos">
             <figure>
-              <img src="img/acts/ato2.webp" width="1400" height="788" alt="A floresta">
+              <img src="img/acts/ato2.webp" width="1400" height="788" alt="A floresta" loading="lazy" decoding="async">
               <figcaption data-i18n="a2f">A floresta</figcaption>
             </figure>
             <figure>
-              <img src="img/acts/ato2-ilha.webp" width="1400" height="788" alt="A ilha">
+              <img src="img/acts/ato2-ilha.webp" width="1400" height="788" alt="A ilha" loading="lazy" decoding="async">
               <figcaption data-i18n="a2i">A ilha</figcaption>
             </figure>
           </div>
           <div><small data-i18n="a2s">Segundo caminho</small><h3 data-i18n="a2t">A ilha ou a floresta</h3><p data-i18n="a2p">Depois das ruínas, o grupo escolhe a ilha ou a floresta.</p></div>
         </article>
-        <article class="ato luz"><img src="img/acts/ato3.webp" width="1400" height="788" alt="A nave"><div><small data-i18n="a3s">Terceiro caminho</small><h3 data-i18n="a3t">A Nave</h3><p data-i18n="a3p">O último lugar, com luz fria e o fim da descida.</p></div></article>
+        <article class="ato luz"><img src="img/acts/ato3.webp" width="1400" height="788" alt="A nave" loading="lazy" decoding="async"><div><small data-i18n="a3s">Terceiro caminho</small><h3 data-i18n="a3t">A Nave</h3><p data-i18n="a3p">O último lugar, com luz fria e o fim da descida.</p></div></article>
       </div>
     </div>
   </section>
@@ -155,12 +160,12 @@
       <h2 class="luz" data-i18n="mediaTitle">Veja como é jogar.</h2>
       <p class="lead luz" data-i18n="mediaLead">Fotos do jogo, e o vídeo quando estiver pronto.</p>
       <div class="galeria">
-        <button class="quadro luz" type="button" data-full="img/media/combate.webp"><img src="img/media/combate.webp" width="1400" height="788" alt="Luta no cemitério, com o Carrasco e a mão de cartas"><span>Combate</span></button>
-        <button class="quadro luz" type="button" data-full="img/media/mercador.webp"><img src="img/media/mercador.webp" width="1920" height="1080" alt="Conheça o mercador do abismo"><span>Conheça o mercador do abismo</span></button>
-        <button class="quadro luz" type="button" data-full="img/media/loja.webp"><img src="img/media/loja.webp" width="1919" height="1079" alt="Mercado do Abismo: compre cartas, relíquias e poções"><span>Mercado</span></button>
-        <button class="quadro luz" type="button" data-full="img/media/cartas.webp"><img src="img/media/cartas.webp" width="1400" height="788" alt="Recompensa de cartas do Ninja"><span>Cartas</span></button>
-        <button class="quadro luz" type="button" data-full="img/media/mapa.webp"><img src="img/media/mapa.webp" width="1919" height="1079" alt="Mapa do Ato I: escolha seu caminho entre lutas, tesouros e lojas"><span>Mapa</span></button>
-        <button class="quadro luz" type="button" data-full="img/media/menu.webp"><img src="img/media/menu.webp" width="1280" height="720" alt="Menu principal do Abyssal Covenant"><span>Menu</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/combate.webp"><img src="img/media/combate.webp" width="1400" height="788" alt="Luta no cemitério, com o Carrasco e a mão de cartas" loading="lazy" decoding="async"><span>Combate</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/mercador.webp"><img src="img/media/mercador.webp" width="1920" height="1080" alt="Conheça o mercador do abismo" loading="lazy" decoding="async"><span>Conheça o mercador do abismo</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/loja.webp"><img src="img/media/loja.webp" width="1919" height="1079" alt="Mercado do Abismo: compre cartas, relíquias e poções" loading="lazy" decoding="async"><span>Mercado</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/cartas.webp"><img src="img/media/cartas.webp" width="1400" height="788" alt="Recompensa de cartas do Ninja" loading="lazy" decoding="async"><span>Cartas</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/mapa.webp"><img src="img/media/mapa.webp" width="1919" height="1079" alt="Mapa do Ato I: escolha seu caminho entre lutas, tesouros e lojas" loading="lazy" decoding="async"><span>Mapa</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/menu.webp"><img src="img/media/menu.webp" width="1280" height="720" alt="Menu principal do Abyssal Covenant" loading="lazy" decoding="async"><span>Menu</span></button>
       </div>
       <div class="trailer luz" id="trailer"></div>
     </div>
@@ -169,23 +174,22 @@
   <section id="jogar">
     <div class="largura duas">
       <div>
-        <p class="kicker luz" data-i18n="playKicker">Jogar agora</p>
-        <h2 class="luz" data-i18n="playTitle">Você já pode jogar agora no computador.</h2>
+        <p class="kicker luz" data-i18n="playKicker">Versão de teste</p>
+        <h2 class="luz" data-i18n="playTitle">Baixe a versão de teste e jogue no Windows.</h2>
         <ol class="passos">
           <li><strong data-i18n="step1">Baixe o jogo</strong><span data-i18n="step1p">Se o computador pedir, confirme para conseguir abrir o jogo.</span></li>
           <li><strong data-i18n="step2">Abra e jogue</strong><span data-i18n="step2p">O jogo se instala e se atualiza sozinho, para você só jogar.</span></li>
           <li><strong data-i18n="step3">Chame os amigos</strong><span data-i18n="step3p">No menu, chame os amigos e passe o código da sala.</span></li>
         </ol>
         <div class="acoes">
-          <a class="btn btn-ouro" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar agora</a>
-          <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalCovenant-Windows.zip" data-i18n="zip">Baixar o jogo</a>
+          <a class="btn btn-ouro" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Baixar a versão de teste</a>
         </div>
       </div>
       <aside class="caixa luz">
         <h3 data-i18n="know">Bom saber</h3>
         <dl>
           <dt data-i18n="req">O computador precisa</dt>
-          <dd data-i18n="reqp">Um computador, internet e espaço livre.</dd>
+          <dd data-i18n="reqp">Um computador com Windows, internet e espaço livre. No celular, esta versão ainda não abre.</dd>
           <dt data-i18n="host">Quem abre a sala</dt>
           <dd data-i18n="hostp">Quem sair pode voltar com o mesmo convite.</dd>
         </dl>
@@ -207,10 +211,9 @@
 
   <section class="fecho" id="steam">
     <h2 data-i18n="closeTitle">A aventura está quase aí.</h2>
-    <p data-i18n="closeLead">Guarde o jogo na lista da Steam para não perder a abertura.</p>
+    <p data-i18n="closeLead">A loja da Steam ainda não abriu. Enquanto isso, baixe a versão de teste.</p>
     <div class="acoes">
-      <a class="btn btn-ouro" data-steam href="#steam"><span data-steam-label>Steam em breve</span></a>
-      <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar agora</a>
+      <a class="btn btn-ouro" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Baixar a versão de teste</a>
     </div>
   </section>
 </main>
@@ -219,17 +222,24 @@
   <div class="largura rodape">
     <p>© 2026 Nave Alienigena Gaming Hub</p>
     <nav aria-label="Rodapé">
+      <a href="#jogar" data-i18n="play">Baixar a versão de teste</a>
       <a href="atualizacoes.html" data-i18n="navNotes">Novidades</a>
+      <a href="#imprensa" data-i18n="pressKicker">Para a imprensa</a>
       <a href="https://github.com/Nave-Alienigena-Game-Hub/abyssal-covenant-jogo">GitHub</a>
     </nav>
   </div>
 </footer>
 
-<dialog id="lupa">
+<dialog id="lupa" aria-labelledby="lupa-legenda">
   <button class="btn btn-linha fecha" type="button" id="lupa-fecha" data-i18n="close">Fechar</button>
+  <button class="lupa-nav lupa-antes" type="button" id="lupa-antes" data-i18n-aria="prev" aria-label="Foto anterior">‹</button>
   <img id="lupa-img" alt="">
+  <button class="lupa-nav lupa-depois" type="button" id="lupa-depois" data-i18n-aria="next" aria-label="Próxima foto">›</button>
+  <p class="lupa-legenda" id="lupa-legenda"></p>
 </dialog>
 
-<script src="landing.js?v=9"></script>
+<button class="voltar-topo" type="button" id="voltar-topo" hidden data-i18n-aria="top" aria-label="Voltar ao topo"><span data-i18n="top">Voltar ao topo</span></button>
+
+<script src="landing.js?v=10"></script>
 </body>
 </html>

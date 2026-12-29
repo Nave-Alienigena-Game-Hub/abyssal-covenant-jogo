@@ -10,15 +10,15 @@ const TEXTOS = {
     navGame: "O jogo",
     navHeroes: "Heróis",
     navActs: "Atos",
-    navMedia: "Mídia",
+    navMedia: "Fotos",
     navNotes: "Novidades",
     menu: "Menu",
     kicker: "Em breve na Steam",
     tagline: "Escolha as cartas e desça, sozinho ou com amigos.",
     wish: "Quero jogar na Steam",
     wishSoon: "Steam em breve",
-    play: "Jogar agora",
-    note: "A loja ainda não abriu. Você já pode jogar no computador.",
+    play: "Baixar a versão de teste",
+    note: "A loja da Steam ainda não abriu. Você já pode baixar a versão de teste no Windows.",
     noteLive: "O jogo já está na loja, e você também pode jogar agora.",
     scroll: "Ver o jogo",
     factHeroes: "heróis",
@@ -57,8 +57,8 @@ const TEXTOS = {
     trailerTitle: "Vídeo",
     trailerEmpty: "O vídeo aparece aqui quando estiver pronto.",
     trailerWatch: "Assistir ao vídeo",
-    playKicker: "Jogar agora",
-    playTitle: "Você já pode jogar agora no computador.",
+    playKicker: "Versão de teste",
+    playTitle: "Baixe a versão de teste e jogue no Windows.",
     step1: "Baixe o jogo",
     step1p: "Se o computador pedir, confirme para conseguir abrir o jogo.",
     step2: "Abra e jogue",
@@ -67,7 +67,7 @@ const TEXTOS = {
     step3p: "No menu, chame os amigos e passe o código da sala.",
     know: "Bom saber",
     req: "O computador precisa",
-    reqp: "Um computador, internet e espaço livre.",
+    reqp: "Um computador com Windows, internet e espaço livre. No celular, esta versão ainda não abre.",
     host: "Quem abre a sala",
     hostp: "Quem sair pode voltar com o mesmo convite.",
     pressKicker: "Para a imprensa",
@@ -76,10 +76,12 @@ const TEXTOS = {
     pressLogo: "Baixar o logo",
     pressShot: "Ver as fotos",
     closeTitle: "A aventura está quase aí.",
-    closeLead: "Guarde o jogo na lista da Steam para não perder a abertura.",
-    zip: "Baixar o jogo",
+    closeLead: "A loja da Steam ainda não abriu. Enquanto isso, baixe a versão de teste.",
     close: "Fechar",
-    lang: "Idioma"
+    lang: "Idioma",
+    prev: "Foto anterior",
+    next: "Próxima foto",
+    top: "Voltar ao topo"
   },
   en: {
     title: "Abyssal Covenant — a card game and adventure",
@@ -88,15 +90,15 @@ const TEXTOS = {
     navGame: "The game",
     navHeroes: "Heroes",
     navActs: "Acts",
-    navMedia: "Media",
+    navMedia: "Pictures",
     navNotes: "What's new",
     menu: "Menu",
     kicker: "Coming to Steam",
     tagline: "Choose your cards and go down, alone or with friends.",
     wish: "I want to play on Steam",
     wishSoon: "Steam soon",
-    play: "Play now",
-    note: "The store is not open yet. You can already play on your computer.",
+    play: "Download the test version",
+    note: "The Steam store is not open yet. You can already download the test version on Windows.",
     noteLive: "The game is in the store, and you can also play now.",
     scroll: "See the game",
     factHeroes: "heroes",
@@ -135,8 +137,8 @@ const TEXTOS = {
     trailerTitle: "Video",
     trailerEmpty: "The video appears here when it is ready.",
     trailerWatch: "Watch the video",
-    playKicker: "Play now",
-    playTitle: "You can already play now on your computer.",
+    playKicker: "Test version",
+    playTitle: "Download the test version and play on Windows.",
     step1: "Download the game",
     step1p: "If the computer asks, confirm so you can open the game.",
     step2: "Open and play",
@@ -145,7 +147,7 @@ const TEXTOS = {
     step3p: "In the menu, call your friends and share the room code.",
     know: "Good to know",
     req: "The computer needs",
-    reqp: "A computer, internet, and free space.",
+    reqp: "A Windows computer, internet, and free space. This version does not open on a phone yet.",
     host: "Whoever opens the room",
     hostp: "Anyone who leaves can come back with the same invite.",
     pressKicker: "For the press",
@@ -154,10 +156,12 @@ const TEXTOS = {
     pressLogo: "Download the logo",
     pressShot: "See the pictures",
     closeTitle: "The adventure is almost here.",
-    closeLead: "Save the game on your Steam list so you do not miss the opening.",
-    zip: "Download the game",
+    closeLead: "The Steam store is not open yet. Until then, download the test version.",
     close: "Close",
-    lang: "Language"
+    lang: "Language",
+    prev: "Previous picture",
+    next: "Next picture",
+    top: "Back to top"
   }
 };
 
@@ -252,7 +256,7 @@ function atualizarSteam(lang) {
       el.setAttribute("href", STEAM_STORE_URL);
       el.removeAttribute("aria-disabled");
     } else {
-      el.setAttribute("href", "#steam");
+      el.setAttribute("href", el.closest("#steam") ? "#jogar" : "#steam");
     }
     const rotulo = el.querySelector("[data-steam-label]");
     if (rotulo) rotulo.textContent = pronto ? t.wish : t.wishSoon;
@@ -272,7 +276,7 @@ function atualizarTrailer(lang) {
   }
 }
 
-function mostrarHeroi(id, lang = idiomaAtual()) {
+function mostrarHeroi(id, lang = idiomaAtual(), revelarFicha = false) {
   const dados = HEROIS[lang][id];
   if (!dados) return;
   $$(".heroi").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.heroi === id)));
@@ -281,6 +285,9 @@ function mostrarHeroi(id, lang = idiomaAtual()) {
   $("#ficha-texto").textContent = dados[2];
   $("#ficha-img").src = `img/heroes/${id}.webp`;
   $("#ficha-img").alt = dados[0];
+  if (revelarFicha && innerWidth <= 720) {
+    $("#ficha")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  }
 }
 
 function nevoa() {
@@ -334,42 +341,110 @@ function paralaxe() {
 }
 
 function revelar() {
-  const itens = $$(".luz");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    itens.forEach((el) => el.classList.add("vista"));
-    return;
+  $$(".luz").forEach((el) => el.classList.add("vista"));
+}
+
+function marcarSecao() {
+  const links = $$('.nav a[href^="#"]');
+  const secoes = links.map((link) => document.querySelector(link.getAttribute("href"))).filter(Boolean);
+  if (!secoes.length) return;
+  const atualizar = () => {
+    const linha = 110;
+    let atual = null;
+    secoes.forEach((secao) => {
+      if (secao.getBoundingClientRect().top <= linha) atual = secao.id;
+    });
+    links.forEach((link) => {
+      const ativo = atual && link.getAttribute("href") === `#${atual}`;
+      if (ativo) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+  atualizar();
+  addEventListener("scroll", atualizar, { passive: true });
+}
+
+function voltarTopo() {
+  const btn = $("#voltar-topo");
+  if (!btn) return;
+  const atualizar = () => { btn.hidden = scrollY < 700; };
+  atualizar();
+  addEventListener("scroll", atualizar, { passive: true });
+  btn.addEventListener("click", () => {
+    scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+}
+
+function galeria() {
+  const dialogo = $("#lupa");
+  const quadros = $$(".quadro");
+  if (!dialogo || !quadros.length) return;
+  let atual = 0;
+  let toqueX = 0;
+  let lugar = 0;
+
+  function mostrar(i) {
+    atual = (i + quadros.length) % quadros.length;
+    const btn = quadros[atual];
+    const img = btn.querySelector("img");
+    $("#lupa-img").src = btn.dataset.full;
+    $("#lupa-img").alt = img.alt;
+    $("#lupa-legenda").textContent = btn.querySelector("span").textContent;
   }
-  const obs = new IntersectionObserver((entradas) => {
-    entradas.forEach((e) => { if (e.isIntersecting) e.target.classList.add("vista"); });
-  }, { threshold: 0.16 });
-  itens.forEach((el) => obs.observe(el));
+
+  function abrir(i) {
+    lugar = scrollY;
+    mostrar(i);
+    dialogo.showModal();
+    scrollTo(0, lugar);
+    $("#lupa-fecha")?.focus();
+  }
+
+  function fechar() {
+    dialogo.close();
+    scrollTo(0, lugar);
+  }
+
+  quadros.forEach((btn, i) => btn.addEventListener("click", () => abrir(i)));
+  $("#lupa-fecha")?.addEventListener("click", fechar);
+  $("#lupa-antes")?.addEventListener("click", () => mostrar(atual - 1));
+  $("#lupa-depois")?.addEventListener("click", () => mostrar(atual + 1));
+  dialogo.addEventListener("close", () => scrollTo(0, lugar));
+  dialogo.addEventListener("click", (e) => { if (e.target === dialogo) fechar(); });
+  dialogo.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); mostrar(atual - 1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); mostrar(atual + 1); }
+  });
+  dialogo.addEventListener("touchstart", (e) => { toqueX = e.changedTouches[0].clientX; }, { passive: true });
+  dialogo.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - toqueX;
+    if (Math.abs(dx) < 40) return;
+    mostrar(atual + (dx < 0 ? 1 : -1));
+  }, { passive: true });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   aplicarIdioma(idiomaAtual());
   $$("[data-lang]").forEach((btn) => btn.addEventListener("click", () => aplicarIdioma(btn.dataset.lang)));
-  $$(".heroi").forEach((btn) => btn.addEventListener("click", () => mostrarHeroi(btn.dataset.heroi)));
+  $$(".heroi").forEach((btn) => btn.addEventListener("click", () => mostrarHeroi(btn.dataset.heroi, idiomaAtual(), true)));
   mostrarHeroi("carrasco");
 
   const menu = $(".menu-btn");
   const nav = $(".nav");
+  const fecharMenu = () => {
+    nav?.classList.remove("aberto");
+    menu?.setAttribute("aria-expanded", "false");
+  };
   menu?.addEventListener("click", () => {
     const aberto = nav.classList.toggle("aberto");
     menu.setAttribute("aria-expanded", String(aberto));
   });
-  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-    nav.classList.remove("aberto");
-    menu?.setAttribute("aria-expanded", "false");
-  }));
+  nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", fecharMenu));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") fecharMenu(); });
 
-  const dialogo = $("#lupa");
-  $$(".quadro").forEach((btn) => btn.addEventListener("click", () => {
-    $("#lupa-img").src = btn.dataset.full;
-    $("#lupa-img").alt = btn.querySelector("img").alt;
-    dialogo.showModal();
-  }));
-  $("#lupa-fecha")?.addEventListener("click", () => dialogo.close());
-
+  galeria();
+  marcarSecao();
+  voltarTopo();
   nevoa();
   paralaxe();
   revelar();
