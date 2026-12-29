@@ -1,3 +1,4 @@
+const DISCORD_URL = "https://discord.gg/qzZTZuSeXV";
 const botoes = document.querySelectorAll("[data-lang]");
 const menu = document.querySelector(".menu-btn");
 const nav = document.querySelector(".nav");
@@ -7,6 +8,10 @@ function aplicar(lang) {
   document.title = lang === "en" ? "What's new in Abyssal Covenant" : "Novidades do Abyssal Covenant";
   const topoBtn = document.querySelector("#voltar-topo");
   if (topoBtn) topoBtn.setAttribute("aria-label", lang === "en" ? "Back to top" : "Voltar ao topo");
+  document.querySelectorAll("[data-discord]").forEach((el) => {
+    el.setAttribute("href", DISCORD_URL);
+    el.setAttribute("aria-label", lang === "en" ? "Open the community Discord" : "Abrir o Discord da comunidade");
+  });
   botoes.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang)));
   const grupo = document.querySelector(".idioma");
   if (grupo) grupo.setAttribute("aria-label", lang === "en" ? "Language" : "Idioma");

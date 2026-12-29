@@ -1,6 +1,7 @@
 /* Constantes para o lançamento. Troque quando a loja e o trailer existirem. */
 const STEAM_STORE_URL = ""; // ex.: https://store.steampowered.com/app/SEU_APP_ID/Abyssal_Covenant/
 const TRAILER_URL = ""; // ex.: https://www.youtube.com/watch?v=...
+const DISCORD_URL = "https://discord.gg/qzZTZuSeXV";
 
 const TEXTOS = {
   pt: {
@@ -12,6 +13,7 @@ const TEXTOS = {
     navActs: "Atos",
     navMedia: "Fotos",
     navNotes: "Novidades",
+    navCommunity: "Comunidade",
     menu: "Menu",
     kicker: "Em breve na Steam",
     tagline: "Escolha as cartas e desça, sozinho ou com amigos.",
@@ -73,6 +75,11 @@ const TEXTOS = {
     hostp: "Quem sair pode voltar com o mesmo convite.",
     closeTitle: "A aventura está quase aí.",
     closeLead: "A loja da Steam ainda não abriu. Enquanto isso, baixe a versão de teste.",
+    communityTitle: "Comunidade",
+    communityLead: "Jogue com a galera, ache parceiros, conte problemas e dê sua opinião sobre a versão de teste.",
+    communityOpen: "Abrir Discord",
+    discordName: "Discord",
+    discordAria: "Abrir o Discord da comunidade",
     close: "Fechar",
     lang: "Idioma",
     prev: "Foto anterior",
@@ -88,6 +95,7 @@ const TEXTOS = {
     navActs: "Acts",
     navMedia: "Pictures",
     navNotes: "What's new",
+    navCommunity: "Community",
     menu: "Menu",
     kicker: "Coming to Steam",
     tagline: "Choose your cards and go down, alone or with friends.",
@@ -149,6 +157,11 @@ const TEXTOS = {
     hostp: "Anyone who leaves can come back with the same invite.",
     closeTitle: "The adventure is almost here.",
     closeLead: "The Steam store is not open yet. Until then, download the test version.",
+    communityTitle: "Community",
+    communityLead: "Play with others, find people to play with, tell us what went wrong, and share your thoughts on the test version.",
+    communityOpen: "Open Discord",
+    discordName: "Discord",
+    discordAria: "Open the community Discord",
     close: "Close",
     lang: "Language",
     prev: "Previous picture",
@@ -238,6 +251,10 @@ function aplicarIdioma(lang) {
   localStorage.setItem("abyssal-lang", lang);
   atualizarSteam(lang);
   atualizarTrailer(lang);
+}
+
+function atualizarDiscord() {
+  $$("[data-discord]").forEach((el) => el.setAttribute("href", DISCORD_URL));
 }
 
 function atualizarSteam(lang) {
@@ -458,6 +475,7 @@ function galeria() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  atualizarDiscord();
   aplicarIdioma(idiomaAtual());
   $$("[data-lang]").forEach((btn) => btn.addEventListener("click", () => aplicarIdioma(btn.dataset.lang)));
   $$(".heroi").forEach((btn) => btn.addEventListener("click", () => mostrarHeroi(btn.dataset.heroi, idiomaAtual(), true)));

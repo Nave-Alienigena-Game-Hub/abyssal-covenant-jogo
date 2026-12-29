@@ -192,6 +192,15 @@ h2{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.05;color:var(--ouro-claro)}
 .caixa dt{color:#fff;margin-top:.8rem}
 .caixa dd{color:var(--nevoa);margin:0}
 
+.comunidade{
+  padding:1.6rem 1.4rem 1.7rem;
+  border:1px solid var(--linha);border-radius:1rem;
+  background:linear-gradient(180deg, rgba(18,32,52,.9), rgba(8,12,22,.92));
+  box-shadow:var(--sombra);
+}
+.comunidade .btn svg,.rodape a.discord svg{display:block;width:1.2em;height:1.2em;flex-shrink:0}
+.rodape a.discord{gap:.45rem}
+
 .fecho{
   text-align:center;padding:6.5rem 1.2rem;
   background:

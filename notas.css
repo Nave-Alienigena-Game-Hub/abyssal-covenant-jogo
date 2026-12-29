@@ -74,6 +74,8 @@ footer{padding:2rem 0 5.2rem;color:var(--nevoa);border-top:1px solid var(--linha
 .rodape a{color:var(--nevoa);text-decoration:none}
 .rodape a:hover{color:var(--ouro)}
 .rodape a{min-height:3rem;display:inline-flex;align-items:center;white-space:nowrap}
+.rodape a.discord{gap:.45rem}
+.rodape a.discord svg{display:block;width:1.2em;height:1.2em;flex-shrink:0}
 .voltar-topo{
   position:fixed;right:1rem;bottom:1rem;z-index:9;
   min-height:3rem;padding:.8rem 1rem;border-radius:.4rem;
