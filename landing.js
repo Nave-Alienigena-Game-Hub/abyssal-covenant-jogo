@@ -162,8 +162,8 @@ const TEXTOS = {
 };
 
 const GALERIA = {
-  pt: ["Combate", "Pacto", "Mercado", "Cartas", "Menu"],
-  en: ["Combat", "Pact", "Market", "Cards", "Menu"]
+  pt: ["Combate", "Pacto", "Mercado", "Cartas", "Mapa", "Menu"],
+  en: ["Combat", "Pact", "Market", "Cards", "Map", "Menu"]
 };
 
 const HEROIS = {
