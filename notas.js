@@ -8,6 +8,8 @@ function aplicar(lang) {
   const topoBtn = document.querySelector("#voltar-topo");
   if (topoBtn) topoBtn.setAttribute("aria-label", lang === "en" ? "Back to top" : "Voltar ao topo");
   botoes.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang)));
+  const grupo = document.querySelector(".idioma");
+  if (grupo) grupo.setAttribute("aria-label", lang === "en" ? "Language" : "Idioma");
   localStorage.setItem("abyssal-lang", lang);
 }
 
