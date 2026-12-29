@@ -1,4 +1,3 @@
-@font-face{font-family:Titulo;src:url(img/AbyssalTitulo-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Texto;src:url(img/AbyssalTexto-Medium.woff2) format("woff2");font-display:swap}
 
 :root{
@@ -30,7 +29,7 @@ body{
 img{display:block;max-width:100%;height:auto}
 a{color:var(--ouro)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--osso);outline-offset:4px}
-h1,h2,h3{font-family:Titulo,serif;font-weight:700;text-wrap:balance}
+h1,h2,h3{font-family:"Red Hat Display",sans-serif;font-weight:700;text-wrap:balance}
 .largura{width:min(1160px,100% - 2.5rem);margin-inline:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pular{position:absolute;left:1rem;top:-4rem;z-index:20;background:var(--ouro);color:#1a1206;padding:.6rem 1rem;text-decoration:none}
@@ -44,7 +43,7 @@ h1,h2,h3{font-family:Titulo,serif;font-weight:700;text-wrap:balance}
 .topo-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.4rem}
 .marca{display:flex;align-items:center;gap:.7rem;color:var(--osso);text-decoration:none}
 .marca img{width:4.4rem;height:auto;mix-blend-mode:lighten}
-.marca span{font:700 1.05rem/1 Titulo,serif;letter-spacing:.04em}
+.marca span{font:700 1.05rem/1 "Red Hat Display",sans-serif;letter-spacing:.04em}
 .nav{display:flex;align-items:center;gap:1.15rem}
 .nav a{color:var(--osso);text-decoration:none;font-size:.98rem}
 .nav a:hover,.nav a[aria-current]{color:var(--ouro)}
@@ -79,7 +78,7 @@ h1,h2,h3{font-family:Titulo,serif;font-weight:700;text-wrap:balance}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
   min-height:3.3rem;padding:.8rem 1.25rem;border-radius:.4rem;
-  text-decoration:none;font:700 1.05rem/1 Titulo,serif;border:1px solid transparent;cursor:pointer;
+  text-decoration:none;font:700 1.05rem/1 "Red Hat Display",sans-serif;border:1px solid transparent;cursor:pointer;
 }
 .btn-ouro{background:linear-gradient(180deg,#f0c56e,#c9923a);color:#1a1206;box-shadow:0 10px 30px rgba(226,177,90,.22)}
 .btn-ouro:hover{filter:brightness(1.06)}
@@ -91,7 +90,7 @@ h1,h2,h3{font-family:Titulo,serif;font-weight:700;text-wrap:balance}
 .faixa{border-block:1px solid var(--linha);background:rgba(12,20,36,.72)}
 .fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.4rem 0}
 .fatos div{padding:.2rem 0}
-.fatos b{display:block;font:700 1.7rem/1 Titulo,serif;color:var(--ouro)}
+.fatos b{display:block;font:700 1.7rem/1 "Red Hat Display",sans-serif;color:var(--ouro)}
 .fatos span{color:var(--nevoa);font-size:.98rem}
 
 section{padding:5.5rem 0}
@@ -152,7 +151,7 @@ h2{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.05;color:var(--ouro-claro)}
 .duas{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:start}
 .passos{list-style:none;padding:0;margin-top:1.4rem;counter-reset:p}
 .passos li{counter-increment:p;position:relative;padding:0 0 1.15rem 3rem}
-.passos li::before{content:counter(p);position:absolute;left:0;top:0;font:700 1.6rem/1 Titulo,serif;color:var(--ouro)}
+.passos li::before{content:counter(p);position:absolute;left:0;top:0;font:700 1.6rem/1 "Red Hat Display",sans-serif;color:var(--ouro)}
 .passos strong{display:block;color:#fff;font-weight:400;font-size:1.15rem}
 .passos span{color:var(--nevoa)}
 .caixa{padding:1.3rem;border:1px solid var(--linha);border-radius:1rem;background:rgba(12,20,36,.7)}
