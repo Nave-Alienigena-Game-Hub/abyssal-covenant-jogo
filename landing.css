@@ -16,7 +16,7 @@
 }
 
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:5.4rem}
+html{scroll-behavior:smooth;scroll-padding-top:calc(5.4rem + env(safe-area-inset-top, 0px))}
 body{
   background:
     radial-gradient(1200px 600px at 80% -10%, rgba(110,224,210,.08), transparent 55%),
@@ -37,6 +37,7 @@ h1,h2,h3{font-family:"Red Hat Display",sans-serif;font-weight:700;text-wrap:bala
 
 .topo{
   position:fixed;inset:0 0 auto;z-index:8;
+  padding-top:env(safe-area-inset-top, 0px);
   background:linear-gradient(to bottom, rgba(7,11,20,.88), rgba(7,11,20,.35) 70%, transparent);
   backdrop-filter:blur(8px);
 }
@@ -62,7 +63,8 @@ h1,h2,h3{font-family:"Red Hat Display",sans-serif;font-weight:700;text-wrap:bala
   background:url(img/menu-abismo.webp) center top / cover no-repeat;
   transform:translate3d(0,0,0);
 }
-@media (min-width:721px) and (prefers-reduced-motion:no-preference){
+@media (min-width:721px) and (min-height:501px) and (prefers-reduced-motion:no-preference),
+       (min-width:981px) and (prefers-reduced-motion:no-preference){
   .hero-fundo{
     position:fixed;inset:0 auto auto 0;
     width:100%;height:100svh;
@@ -227,10 +229,10 @@ footer{padding:2rem 0 5.2rem;color:var(--nevoa);border-top:1px solid var(--linha
 
 dialog{
   border:1px solid var(--linha);border-radius:1rem;padding:3.8rem .8rem 1rem;background:#080d18;color:var(--osso);
-  width:min(980px, calc(100% - 2rem));max-height:calc(100vh - 2rem);margin:auto;position:fixed;inset:0;
+  width:min(980px, calc(100% - 2rem));max-height:calc(100svh - 2rem);max-height:calc(100dvh - 2rem);margin:auto;position:fixed;inset:0;
 }
 dialog::backdrop{background:rgba(0,0,0,.72)}
-dialog img{width:100%;max-height:min(74vh, 820px);object-fit:contain;background:#05080f}
+dialog img{width:100%;max-height:min(74svh, 820px);max-height:min(74dvh, 820px);object-fit:contain;background:#05080f}
 dialog .fecha{position:absolute;right:.7rem;top:.7rem;z-index:1;min-height:3rem}
 .lupa-nav{
   position:absolute;top:50%;transform:translateY(-50%);
@@ -246,6 +248,7 @@ dialog .fecha{position:absolute;right:.7rem;top:.7rem;z-index:1;min-height:3rem}
   border:1px solid var(--linha);background:rgba(7,11,20,.92);color:var(--osso);
   font:700 .95rem/1 "Red Hat Display",sans-serif;cursor:pointer;
 }
+body.lupa-aberta .voltar-topo{display:none}
 .voltar-topo[hidden]{display:none}
 
 @media (max-width:1100px){
@@ -259,26 +262,96 @@ dialog .fecha{position:absolute;right:.7rem;top:.7rem;z-index:1;min-height:3rem}
   .ato-par{grid-column:auto}
   .hero-conteudo{padding-top:12.7rem}
 }
-@media (max-width:720px){
+@media (max-width:720px), (max-height:500px) and (max-width:980px){
   .menu-btn{display:inline-flex}
   .topo-inner{gap:.6rem}
   .topo-acoes{gap:.45rem}
   .marca span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .nav{display:none;position:absolute;left:1rem;right:1rem;top:4.6rem;flex-direction:column;align-items:stretch;gap:.2rem;padding:.7rem;background:rgba(7,11,20,.96);border:1px solid var(--linha);border-radius:.8rem}
+  .nav{display:none;position:absolute;left:max(1rem, env(safe-area-inset-left, 0px));right:max(1rem, env(safe-area-inset-right, 0px));top:calc(4.6rem + env(safe-area-inset-top, 0px));flex-direction:column;align-items:stretch;gap:.2rem;padding:.7rem;background:rgba(7,11,20,.96);border:1px solid var(--linha);border-radius:.8rem;max-height:calc(100svh - 5.6rem);max-height:calc(100dvh - 5.6rem);overflow:auto}
   .nav.aberto{display:flex}
   .nav a{padding:.35rem .4rem}
-  .lupa-nav{top:auto;bottom:3.4rem;transform:none}
-  .fatos,.grade-3,.grade-herois,.galeria,.duas,.ficha{grid-template-columns:1fr}
+  .fatos{grid-template-columns:1fr 1fr}
+  .grade-3,.grade-herois,.galeria,.duas,.ficha{grid-template-columns:1fr}
   .ato-caminhos{grid-template-columns:1fr}
   .desce{display:none}
   section{padding:4rem 0}
-}
-@media (max-width:720px){
-  .quadro span{padding-right:5.4rem}
-  .voltar-topo{padding:.7rem .85rem}
+  .hero-fundo{background-position:82% 0}
+  .hero{min-height:100svh;min-height:100dvh}
+  .hero-conteudo{justify-content:flex-end;padding:calc(5.4rem + env(safe-area-inset-top, 0px)) 0 1.2rem;width:100%}
+  .hero-fim{display:none}
+  .hero-marca{position:static;top:auto}
+  .hero h1{margin-top:.7rem}
+  .hero h1 img{width:min(17.2rem, 74vw)}
+  .hero .frase,.hero .acoes,.hero .nota{opacity:1;pointer-events:auto;will-change:auto}
+  .hero .frase{margin-top:.75rem;font-size:1.12rem}
+  .hero .acoes{margin-top:.95rem}
+  .hero .nota{margin-top:.65rem;font-size:.95rem}
+  main .largura,footer > .largura{width:calc(100% - 5.1rem);margin-left:max(.8rem, env(safe-area-inset-left, 0px));margin-right:4.3rem}
+  .hero > .largura{width:calc(100% - 1.7rem);margin-left:max(.85rem, env(safe-area-inset-left, 0px));margin-right:max(.85rem, env(safe-area-inset-right, 0px))}
+  .quadro span{padding-right:0}
+  .voltar-topo{
+    right:max(.55rem, env(safe-area-inset-right, 0px));
+    bottom:max(.65rem, env(safe-area-inset-bottom, 0px));
+    width:3rem;min-width:3rem;height:3rem;min-height:3rem;padding:0;border-radius:999px;
+  }
   .voltar-topo span{font-size:0}
-  .voltar-topo span::after{content:"Topo";font:700 .95rem/1 "Red Hat Display",sans-serif}
-  html[lang="en"] .voltar-topo span::after{content:"Top"}
+  .voltar-topo span::after{content:"↑";font:700 1.25rem/1 "Red Hat Display",sans-serif}
+  footer{padding-bottom:calc(4.8rem + env(safe-area-inset-bottom, 0px))}
+  dialog{width:calc(100% - 1rem);max-height:calc(100svh - 1rem);max-height:calc(100dvh - 1rem);padding:.7rem .65rem .75rem}
+  dialog:not([open]){display:none}
+  dialog img{max-height:min(52svh, 820px);max-height:min(52dvh, 820px)}
+  .fecho{padding:4.2rem 4.3rem 4.2rem 1rem}
+  dialog[open]{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-areas:
+      "fecha fecha"
+      "foto foto"
+      "antes depois"
+      "legenda legenda";
+    align-content:start;
+    gap:.55rem .4rem;
+  }
+  dialog[open] .fecha{position:static;justify-self:end;grid-area:fecha}
+  dialog[open] img{grid-area:foto;width:100%}
+  dialog[open] .lupa-legenda{grid-area:legenda;margin:.1rem .15rem 0}
+  dialog[open] .lupa-nav{position:static;transform:none;margin:0}
+  dialog[open] .lupa-antes{grid-area:antes;justify-self:start}
+  dialog[open] .lupa-depois{grid-area:depois;justify-self:end}
+}
+@media (max-width:720px) and (max-height:700px){
+  .hero h1 img{width:min(14.6rem, 68vw)}
+  .hero-conteudo{padding-bottom:.85rem}
+  .hero .frase{margin-top:.55rem}
+  .hero .acoes{margin-top:.7rem}
+  .hero .nota{margin-top:.5rem}
+}
+@media (max-height:500px) and (max-width:980px){
+  .hero-conteudo{justify-content:center;padding:calc(4.5rem + env(safe-area-inset-top, 0px)) 0 .55rem}
+  .hero h1{margin-top:.35rem}
+  .hero h1 img{width:min(12.8rem, 32vw)}
+  .hero .frase{margin-top:.4rem;font-size:1.05rem}
+  .hero .acoes{margin-top:.5rem}
+  .hero .nota{margin-top:.35rem;font-size:.9rem}
+  .acoes .btn{width:auto}
+  section{padding:2.6rem 0}
+  .nav{top:calc(4.3rem + env(safe-area-inset-top, 0px));max-height:calc(100svh - 5rem);max-height:calc(100dvh - 5rem)}
+  dialog[open]{
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:
+      "fecha fecha fecha"
+      "antes foto depois"
+      "legenda legenda legenda";
+    align-items:center;
+  }
+  dialog[open] img{max-height:min(58svh, 240px);max-height:min(58dvh, 240px)}
+  dialog[open] .lupa-antes,dialog[open] .lupa-depois{align-self:center}
+  .heroi img,.ato img,.ato-caminhos img{height:9.2rem;aspect-ratio:auto;object-fit:cover}
+  .quadro img{width:auto;max-width:100%;height:9.6rem;aspect-ratio:16/9;object-fit:contain;margin-inline:auto}
+  .ficha{align-items:start;padding:.8rem .9rem .95rem;gap:.65rem}
+  .ficha img{height:6.6rem;aspect-ratio:auto}
+  .ficha h3{font-size:1.55rem}
+  .ficha p{margin-top:.35rem}
 }
 @media (max-width:480px){
   .marca span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

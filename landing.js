@@ -294,8 +294,8 @@ function mostrarHeroi(id, lang = idiomaAtual(), revelarFicha = false) {
   $("#ficha-texto").textContent = dados[2];
   $("#ficha-img").src = `img/heroes/${id}.webp`;
   $("#ficha-img").alt = dados[0];
-  if (revelarFicha && innerWidth <= 720) {
-    $("#ficha")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  if (revelarFicha && matchMedia("(max-width: 720px), (max-height: 500px) and (max-width: 980px)").matches) {
+    $("#ficha")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
 }
 
@@ -349,9 +349,10 @@ function paralaxe() {
   if (!fundo || !hero) return;
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)");
   const estreito = matchMedia("(max-width: 720px)");
+  const baixo = matchMedia("(max-height: 500px) and (max-width: 980px)");
   let pedido = 0;
 
-  const parado = () => reduzir.matches || estreito.matches;
+  const parado = () => reduzir.matches || estreito.matches || baixo.matches;
 
   const medirMarca = () => {
     if (!marca) return;
@@ -393,7 +394,10 @@ function paralaxe() {
       const desloca = Math.min(folga, y * 0.18);
       fundo.style.transform = `translate3d(0, ${-desloca}px, 0)`;
     }
-    if (!marca || !frente) return;
+    if (parado() || !marca || !frente) {
+      soltarTexto();
+      return;
+    }
     const vao = frente.getBoundingClientRect().top - marca.getBoundingClientRect().bottom;
     const opacidade = Math.max(0, Math.min(1, vao / 16));
     texto.forEach((el) => {
@@ -417,6 +421,7 @@ function paralaxe() {
   addEventListener("resize", atualizar);
   reduzir.addEventListener("change", atualizar);
   estreito.addEventListener("change", atualizar);
+  baixo.addEventListener("change", atualizar);
 }
 
 function revelar() {
@@ -474,6 +479,7 @@ function galeria() {
   function abrir(i) {
     lugar = scrollY;
     mostrar(i);
+    document.body.classList.add("lupa-aberta");
     dialogo.showModal();
     scrollTo(0, lugar);
     $("#lupa-fecha")?.focus();
@@ -481,6 +487,7 @@ function galeria() {
 
   function fechar() {
     dialogo.close();
+    document.body.classList.remove("lupa-aberta");
     scrollTo(0, lugar);
   }
 
@@ -488,7 +495,10 @@ function galeria() {
   $("#lupa-fecha")?.addEventListener("click", fechar);
   $("#lupa-antes")?.addEventListener("click", () => mostrar(atual - 1));
   $("#lupa-depois")?.addEventListener("click", () => mostrar(atual + 1));
-  dialogo.addEventListener("close", () => scrollTo(0, lugar));
+  dialogo.addEventListener("close", () => {
+    document.body.classList.remove("lupa-aberta");
+    scrollTo(0, lugar);
+  });
   dialogo.addEventListener("click", (e) => { if (e.target === dialogo) fechar(); });
   dialogo.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); mostrar(atual - 1); }
@@ -521,6 +531,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", fecharMenu));
   addEventListener("keydown", (e) => { if (e.key === "Escape") fecharMenu(); });
+  addEventListener("click", (e) => {
+    if (!nav?.classList.contains("aberto")) return;
+    if (nav.contains(e.target) || menu?.contains(e.target)) return;
+    fecharMenu();
+  });
 
   galeria();
   marcarSecao();
