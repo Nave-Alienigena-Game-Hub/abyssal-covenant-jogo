@@ -1,7 +1,7 @@
 /* Constantes para o lançamento. Troque quando a loja e o trailer existirem. */
 const STEAM_STORE_URL = ""; // ex.: https://store.steampowered.com/app/SEU_APP_ID/Abyssal_Covenant/
 const TRAILER_URL = ""; // ex.: https://www.youtube.com/watch?v=...
-const DISCORD_URL = "https://discord.gg/qzZTZuSeXV";
+const DISCORD_URL = "https://discord.gg/Xc8qsedcmc";
 
 const TEXTOS = {
   pt: {
