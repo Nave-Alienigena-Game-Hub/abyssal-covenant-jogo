@@ -54,7 +54,8 @@ h1,h2,h3{font-family:"Red Hat Display",sans-serif;font-weight:700;text-wrap:bala
 .idioma button:focus-visible{outline:3px solid var(--ouro-claro);outline-offset:-3px;position:relative;z-index:1}
 .menu-btn{display:none;align-items:center;justify-content:center;min-height:3rem;min-width:4.5rem;background:transparent;border:1px solid var(--linha);color:var(--osso);padding:.55rem .9rem;cursor:pointer}
 
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;isolation:isolate;overflow:hidden}
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;overflow:visible;padding:0}
+.hero-cena{position:absolute;inset:0;overflow:hidden;clip-path:inset(0);z-index:0;pointer-events:none}
 .hero-veu,.hero-nevoa{position:absolute;inset:0}
 .hero-fundo{
   position:absolute;inset:0;
@@ -62,13 +63,13 @@ h1,h2,h3{font-family:"Red Hat Display",sans-serif;font-weight:700;text-wrap:bala
   transform:translate3d(0,0,0);
 }
 @media (min-width:721px) and (prefers-reduced-motion:no-preference){
-  .hero{clip-path:inset(0)}
   .hero-fundo{
     position:fixed;inset:0 auto auto 0;
     width:100%;height:100svh;
     will-change:transform;
   }
 }
+.hero > .largura{position:relative;z-index:2;display:flex;flex-direction:column;flex:1 0 auto}
 @media (max-width:1100px){
   .hero-fundo{background-position:78% 0}
 }
@@ -82,14 +83,15 @@ h1,h2,h3{font-family:"Red Hat Display",sans-serif;font-weight:700;text-wrap:bala
     linear-gradient(to bottom, rgba(7,11,20,.5) 0%, rgba(7,11,20,.16) 16%, transparent 32%);
 }
 #nevoa{width:100%;height:100%;display:block}
-.hero-conteudo{position:relative;z-index:2;padding:8.5rem 0 5.5rem;width:min(40rem,100%)}
+.hero-conteudo{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;flex:1 0 auto;padding:14rem 0 0;width:min(40rem,100%)}
+.hero-fim{width:100%;height:11rem;flex:0 0 auto}
 .selo{
   display:inline-flex;align-items:center;gap:.5rem;
   color:var(--ciano);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;
   border:1px solid rgba(110,224,210,.35);border-radius:999px;padding:.35rem .75rem;
 }
 .hero h1{margin:1.1rem 0 0}
-.hero-marca{position:relative;z-index:1;transform:translate3d(0,0,0);will-change:transform}
+.hero-marca{position:sticky;top:var(--marca-topo, 0px);z-index:1}
 .hero h1 img{width:min(28rem,86vw);mix-blend-mode:lighten;filter:drop-shadow(0 12px 30px rgba(0,0,0,.55))}
 .hero .frase,.hero .acoes,.hero .nota,.hero .selo{position:relative;z-index:2}
 .hero .frase,.hero .acoes,.hero .nota{will-change:opacity}
@@ -255,7 +257,7 @@ dialog .fecha{position:absolute;right:.7rem;top:.7rem;z-index:1;min-height:3rem}
   .fatos,.grade-3,.grade-herois,.galeria,.duas,.ficha{grid-template-columns:1fr 1fr}
   .grade-atos{grid-template-columns:1fr}
   .ato-par{grid-column:auto}
-  .hero-conteudo{padding-top:7.2rem}
+  .hero-conteudo{padding-top:12.7rem}
 }
 @media (max-width:720px){
   .menu-btn{display:inline-flex}
@@ -284,8 +286,8 @@ dialog .fecha{position:absolute;right:.7rem;top:.7rem;z-index:1;min-height:3rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .hero-fundo,.hero-marca,.heroi img,.quadro img,.luz{transition:none;transform:none;animation:none}
-  .hero-marca,.hero .frase,.hero .acoes,.hero .nota{opacity:1;will-change:auto}
+  .hero-fundo,.heroi img,.quadro img,.luz{transition:none;transform:none;animation:none}
+  .hero .frase,.hero .acoes,.hero .nota{opacity:1;will-change:auto}
   .luz{opacity:1}
   #nevoa{display:none}
 }
