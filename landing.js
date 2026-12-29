@@ -343,6 +343,8 @@ function nevoa() {
 function paralaxe() {
   const fundo = $(".hero-fundo");
   const hero = $(".hero");
+  const marca = $(".hero-marca");
+  const frente = $(".hero .frase");
   if (!fundo || !hero) return;
   const reduzir = matchMedia("(prefers-reduced-motion: reduce)");
   const estreito = matchMedia("(max-width: 720px)");
@@ -350,11 +352,18 @@ function paralaxe() {
 
   const parado = () => reduzir.matches || estreito.matches;
 
+  const soltarMarca = () => {
+    if (!marca) return;
+    marca.style.transform = "translate3d(0,0,0)";
+    marca.style.opacity = "1";
+  };
+
   const enquadrar = () => {
     if (parado()) {
       fundo.style.backgroundSize = "";
       fundo.style.height = "";
       fundo.style.transform = "translate3d(0,0,0)";
+      soltarMarca();
       return;
     }
     const folga = Math.round(innerHeight * 0.16);
@@ -367,12 +376,18 @@ function paralaxe() {
     pedido = 0;
     if (parado()) {
       fundo.style.transform = "translate3d(0,0,0)";
+      soltarMarca();
       return;
     }
     const folga = Math.round(innerHeight * 0.16);
     const y = Math.min(Math.max(scrollY, 0), hero.offsetHeight);
     const desloca = Math.min(folga, y * 0.18);
     fundo.style.transform = `translate3d(0, ${-desloca}px, 0)`;
+    if (!marca) return;
+    marca.style.transform = `translate3d(0, ${y - desloca}px, 0)`;
+    if (!frente) return;
+    const vao = frente.getBoundingClientRect().top - marca.getBoundingClientRect().bottom;
+    marca.style.opacity = String(Math.max(0, Math.min(1, vao / 48)));
   };
 
   const pedir = () => {
