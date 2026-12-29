@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="landing.css?v=5">
+<link rel="stylesheet" href="landing.css?v=7">
 </head>
 <body>
 <a class="pular" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
@@ -130,9 +130,21 @@
       <h2 class="luz" data-i18n="actsTitle">Das ruínas até a nave.</h2>
       <p class="lead luz" data-i18n="actsLead">Três lugares, cada um com suas lutas e seu chefe.</p>
       <div class="grade-atos">
-        <article class="ato luz"><img src="img/acts/ato1.webp" width="1400" height="788" alt=""><div><small data-i18n="a1s">Primeiro caminho</small><h3 data-i18n="a1t">Ruínas Afogadas</h3><p data-i18n="a1p">Aqui você aprende a jogar, luta após luta.</p></div></article>
-        <article class="ato luz"><img src="img/acts/ato2.webp" width="1400" height="788" alt=""><div><small data-i18n="a2s">Segundo caminho</small><h3 data-i18n="a2t">A ilha ou a floresta</h3><p data-i18n="a2p">Depois das ruínas, o grupo escolhe a ilha ou a floresta.</p></div></article>
-        <article class="ato luz"><img src="img/acts/ato3.webp" width="1400" height="788" alt=""><div><small data-i18n="a3s">Terceiro caminho</small><h3 data-i18n="a3t">A Nave</h3><p data-i18n="a3p">O último lugar, com luz fria e o fim da descida.</p></div></article>
+        <article class="ato luz"><img src="img/acts/ato1.webp" width="1400" height="788" alt="Ruínas afogadas"><div><small data-i18n="a1s">Primeiro caminho</small><h3 data-i18n="a1t">Ruínas Afogadas</h3><p data-i18n="a1p">Aqui você aprende a jogar, luta após luta.</p></div></article>
+        <article class="ato ato-par luz">
+          <div class="ato-caminhos">
+            <figure>
+              <img src="img/acts/ato2.webp" width="1400" height="788" alt="A floresta">
+              <figcaption data-i18n="a2f">A floresta</figcaption>
+            </figure>
+            <figure>
+              <img src="img/acts/ato2-ilha.webp" width="1400" height="788" alt="A ilha">
+              <figcaption data-i18n="a2i">A ilha</figcaption>
+            </figure>
+          </div>
+          <div><small data-i18n="a2s">Segundo caminho</small><h3 data-i18n="a2t">A ilha ou a floresta</h3><p data-i18n="a2p">Depois das ruínas, o grupo escolhe a ilha ou a floresta.</p></div>
+        </article>
+        <article class="ato luz"><img src="img/acts/ato3.webp" width="1400" height="788" alt="A nave"><div><small data-i18n="a3s">Terceiro caminho</small><h3 data-i18n="a3t">A Nave</h3><p data-i18n="a3p">O último lugar, com luz fria e o fim da descida.</p></div></article>
       </div>
     </div>
   </section>
@@ -147,7 +159,6 @@
         <button class="quadro luz" type="button" data-full="img/media/pacto.webp"><img src="img/media/pacto.webp" width="1400" height="788" alt="O barqueiro oferece três pactos no Ato 1"><span>Pacto</span></button>
         <button class="quadro luz" type="button" data-full="img/media/loja.webp"><img src="img/media/loja.webp" width="1400" height="788" alt="Loja do jogo, com cartas, itens especiais e poções"><span>Mercado</span></button>
         <button class="quadro luz" type="button" data-full="img/media/cartas.webp"><img src="img/media/cartas.webp" width="1400" height="788" alt="Recompensa de cartas do Ninja"><span>Cartas</span></button>
-        <button class="quadro luz" type="button" data-full="img/media/mapa.webp"><img src="img/media/mapa.webp" width="1400" height="782" alt="Catedral sobre as ruínas afogadas"><span>Ruínas</span></button>
         <button class="quadro luz" type="button" data-full="img/media/menu.webp"><img src="img/media/menu.webp" width="1280" height="720" alt="Menu principal do Abyssal Covenant"><span>Menu</span></button>
       </div>
       <div class="trailer luz" id="trailer"></div>
@@ -218,6 +229,6 @@
   <img id="lupa-img" alt="">
 </dialog>
 
-<script src="landing.js?v=6"></script>
+<script src="landing.js?v=7"></script>
 </body>
 </html>
