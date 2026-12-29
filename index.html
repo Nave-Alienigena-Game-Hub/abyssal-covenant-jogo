@@ -3,89 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Abyssal Covenant: baixe e jogue com até 4 amigos</title>
-<meta name="description" content="Jogo de cartas em fantasia sombria para Windows. Jogue sozinho ou em grupo de 2 a 4 pela internet.">
+<title>Abyssal Covenant — desça ao Abismo</title>
+<meta name="description" content="Roguelike de construção de baralho. Seis heróis, três atos, sozinho ou em grupo de 2 a 5.">
 <meta property="og:title" content="Abyssal Covenant">
-<meta property="og:description" content="Monte seu baralho e desça ao Abismo com até 4 amigos. Grátis, para Windows.">
-<meta property="og:image" content="https://guifaccioli.github.io/abyssal-covenant-jogo/img/capa.jpg">
-<meta name="theme-color" content="#0a1428">
-<link rel="icon" href="img/logo.webp">
-<link rel="stylesheet" href="estilo.css?v=4">
+<meta property="og:description" content="Monte o baralho, escolha o caminho e desça ao Abismo. Sozinho ou com até 4 aliados.">
+<meta property="og:image" content="https://nave-alienigena-game-hub.github.io/abyssal-covenant-jogo/img/capa-steam.jpg">
+<meta property="og:url" content="https://nave-alienigena-game-hub.github.io/abyssal-covenant-jogo/">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="landing.css?v=2">
 </head>
 <body>
-<nav class="abas" aria-label="Páginas"><ul class="largura">
- <li><a href="./" aria-current="page">O jogo</a></li>
- <li><a href="atualizacoes.html">Notas de versão</a></li>
-</ul></nav>
-<header class="abertura"><div class="largura"><div class="entrada">
- <h1><img src="img/logo.webp" width="1000" height="635" alt="Abyssal Covenant"></h1>
- <p>Monte seu baralho, escolha o caminho e desça ao Abismo. Sozinho ou com até 4 amigos.</p>
- <a class="baixar" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe">Baixar para Windows</a>
- <p class="nota">Grátis. Versão de teste 15, só em português. O launcher tem 1 MB, baixa o jogo (700 MB) e atualiza sozinho. <a href="atualizacoes.html">Notas de versão</a>.</p>
-</div></div></header>
+<a class="pular" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
 
-<main>
-<section class="cena">
- <img src="img/luta.webp" width="1600" height="775" loading="lazy" alt="Luta no cemitério: o Carrasco de frente para uma enguia com lanterna, com cinco cartas na mão">
- <div class="largura fala">
-  <h2>O inimigo avisa o golpe</h2>
-  <p>Você vê o que ele vai fazer e decide com as cartas da mão: bater, se proteger ou arriscar.</p>
- </div>
-</section>
+<header class="topo">
+  <div class="largura topo-inner">
+    <a class="marca" href="./">
+      <img src="img/logo-abyssal.webp" width="920" height="619" alt="">
+      <span>Abyssal Covenant</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-i18n="menu">Menu</button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#jogo" data-i18n="navGame">O jogo</a>
+      <a href="#herois" data-i18n="navHeroes">Heróis</a>
+      <a href="#atos" data-i18n="navActs">Atos</a>
+      <a href="#midia" data-i18n="navMedia">Mídia</a>
+      <a href="atualizacoes.html" data-i18n="navNotes">Notas</a>
+      <div class="idioma" role="group" data-i18n-aria="lang" aria-label="Idioma">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
 
-<section class="elenco largura">
- <h2>Três heróis, três baralhos</h2>
- <ul>
-  <li><img src="img/sanguinario.webp" width="620" height="934" loading="lazy" alt="">
-   <h3>O Sanguinário</h3><p>Guarda sangue e gasta em golpes e defesas fortes.</p></li>
-  <li><img src="img/carrasco.webp" width="620" height="1007" loading="lazy" alt="">
-   <h3>O Carrasco</h3><p>Troca a própria vida por força e deixa o inimigo sangrando.</p></li>
-  <li><img src="img/extraterrestre.webp" width="620" height="1068" loading="lazy" alt="">
-   <h3>O Extraterrestre</h3><p>Confunde o inimigo e fica mais forte quando prevê o que ele fará.</p></li>
- </ul>
-</section>
+<main id="conteudo">
+  <section class="hero" aria-labelledby="titulo-hero">
+    <div class="hero-fundo" aria-hidden="true"></div>
+    <div class="hero-veu" aria-hidden="true"></div>
+    <canvas class="hero-nevoa" id="nevoa" aria-hidden="true"></canvas>
+    <div class="largura">
+      <div class="hero-conteudo">
+        <p class="selo" data-i18n="kicker">Em breve na Steam</p>
+        <h1 id="titulo-hero"><img src="img/logo-abyssal.webp" width="920" height="619" alt="Abyssal Covenant"></h1>
+        <p class="frase" data-i18n="tagline">Monte o baralho, escolha o caminho e desça. Sozinho, ou com até quatro aliados.</p>
+        <div class="acoes">
+          <a class="btn btn-ouro" data-steam href="#steam"><span data-steam-label>Lista de desejos na Steam</span></a>
+          <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar a versão de teste</a>
+        </div>
+        <p class="nota" id="nota-steam">A página da loja ainda não tem endereço público. Enquanto isso, a versão de teste 68 continua aberta para Windows.</p>
+      </div>
+    </div>
+    <a class="desce" href="#jogo" data-i18n="scroll">Descer</a>
+  </section>
 
-<section class="pacto largura">
- <img src="img/pacto.webp" width="900" height="900" loading="lazy" alt="O Colecionador de Pactos: um esqueleto encapuzado sentado atrás de uma mesa com contratos">
- <div>
-  <h2>Todo pacto tem preço</h2>
-  <p>Dê vida em troca de poder, ou ouro por uma recompensa escondida. Também dá para ir embora sem pagar nada.</p>
- </div>
-</section>
+  <div class="faixa">
+    <div class="largura fatos">
+      <div><b>6</b><span data-i18n="factHeroes">heróis</span></div>
+      <div><b>3</b><span data-i18n="factActs">atos</span></div>
+      <div><b>1–5</b><span data-i18n="factCoop">jogadores</span></div>
+      <div><b>Run</b><span data-i18n="factGenre">cartas e ruína</span></div>
+    </div>
+  </div>
 
-<section class="mapa largura">
- <div>
-  <h2>Em grupo, o caminho vai a voto</h2>
-  <p>Cada um escolhe para onde quer ir e o rosto do herói aparece no mapa. Sem acordo, o jogo sorteia, e o caminho com mais votos tem mais chance.</p>
- </div>
- <img src="img/mapa.webp" width="1920" height="1080" loading="lazy" alt="Mapa do primeiro ato, com quatro jogadores votando em caminhos diferentes">
-</section>
+  <section id="jogo">
+    <div class="largura">
+      <p class="kicker luz" data-i18n="pitchKicker">O pacto</p>
+      <h2 class="luz" data-i18n="pitchTitle">O inimigo anuncia o golpe. Você responde com a mão.</h2>
+      <p class="lead luz" data-i18n="pitchLead">Abyssal Covenant é um roguelike de construção de baralho em fantasia sombria. Cada luta mostra a intenção do inimigo. Cada caminho cobra um preço. Cada pacto pode salvar a partida ou afundar o grupo.</p>
+      <div class="grade-3">
+        <article class="carta-info luz"><h3 data-i18n="f1t">Baralho que muda na descida</h3><p data-i18n="f1p">Cartas, relíquias, poções e eventos entram na run. O que você guarda no fim de uma luta decide a próxima.</p></article>
+        <article class="carta-info luz"><h3 data-i18n="f2t">Três atos, um mapa novo</h3><p data-i18n="f2p">O caminho se ramifica a cada partida. Combate, elite, loja, fogueira, baú e salas desconhecidas até o chefe.</p></article>
+        <article class="carta-info luz"><h3 data-i18n="f3t">Sozinho ou em grupo</h3><p data-i18n="f3p">De 2 a 5 jogadores. No mapa, o caminho vai a voto. Na luta, o grupo age junto e só cai quando todos caem.</p></article>
+      </div>
+    </div>
+  </section>
 
-<section class="sala largura">
- <div>
-  <h2>Como jogar com os amigos</h2>
-  <ol>
-   <li><strong>Abra o “AbyssalLauncher”</strong><span>Se o Windows avisar que não conhece o programa, clique em “Mais informações” e “Executar assim mesmo”. Todos do grupo precisam instalar.</span></li>
-   <li><strong>Clique em Instalar e depois em Jogar</strong><span>Ele cria um atalho na área de trabalho. Quando sair versão nova, atualiza antes de abrir. Prefere sem launcher? <a href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalCovenant-Windows.zip">Baixe o zip</a>.</span></li>
-   <li><strong>Um cria a sala, os outros entram</strong><span>No menu, clique em “Jogar com amigos”. Quem cria recebe um código e manda para o grupo.</span></li>
-   <li><strong>Escolham os heróis</strong><span>A partida começa quando todos estiverem prontos. Dá para repetir herói.</span></li>
-  </ol>
- </div>
- <div class="saber">
-  <h2>Bom saber</h2>
-  <dl>
-   <dt>O que o computador precisa</dt><dd>Windows de 64 bits, internet e 2,5 GB livres para baixar e extrair.</dd>
-   <dt>Quem cria a sala fica até o fim</dt><dd>Se essa pessoa fechar o jogo, a partida termina para todos. Se outro jogador cair, o grupo continua e ele pode voltar.</dd>
-   <dt>Todos na mesma versão</dt><dd>O jogo se atualiza sozinho quando é aberto. Se a sala recusar alguém por causa da versão, essa pessoa fecha e abre o jogo de novo.</dd>
-  </dl>
- </div>
-</section>
+  <section id="herois">
+    <div class="largura">
+      <p class="kicker luz" data-i18n="heroesKicker">Os seis</p>
+      <h2 class="luz" data-i18n="heroesTitle">Cada herói desce com outro pacto.</h2>
+      <p class="lead luz" data-i18n="heroesLead">Toque em um herói para ler o que ele faz na luta. Dá para repetir herói no grupo.</p>
+      <div class="grade-herois">
+        <button class="heroi luz" type="button" data-heroi="carrasco" aria-pressed="true">
+          <img src="img/heroes/carrasco.webp" width="1280" height="720" alt="">
+          <div class="heroi-corpo"><h3>O Carrasco</h3><p class="papel">Fratura e sentença</p><p>Troca a própria vida por força e deixa o inimigo marcado. Executor de um pacto cinzento, com o cutelo sempre à frente.</p></div>
+        </button>
+        <button class="heroi luz" type="button" data-heroi="sanguinario" aria-pressed="false">
+          <img src="img/heroes/sanguinario.webp" width="1280" height="720" alt="">
+          <div class="heroi-corpo"><h3>O Sanguinário</h3><p class="papel">Sangue</p><p>Guarda sangue e gasta em golpes e defesas fortes.</p></div>
+        </button>
+        <button class="heroi luz" type="button" data-heroi="extraterrestre" aria-pressed="false">
+          <img src="img/heroes/extraterrestre.webp" width="1280" height="720" alt="">
+          <div class="heroi-corpo"><h3>O Extraterrestre</h3><p class="papel">Previsão</p><p>Lê o golpe antes dele cair.</p></div>
+        </button>
+        <button class="heroi luz" type="button" data-heroi="elementalista" aria-pressed="false">
+          <img src="img/heroes/elementalista.webp" width="1280" height="720" alt="">
+          <div class="heroi-corpo"><h3>A Elementalista</h3><p class="papel">Os quatro elementos</p><p>Uma carta prepara. A seguinte transforma.</p></div>
+        </button>
+        <button class="heroi luz" type="button" data-heroi="ninja" aria-pressed="false">
+          <img src="img/heroes/ninja.webp" width="1280" height="720" alt="">
+          <div class="heroi-corpo"><h3>O Ninja</h3><p class="papel">Combo</p><p>Cada carta jogada sobe o combo.</p></div>
+        </button>
+        <button class="heroi luz" type="button" data-heroi="contramestre" aria-pressed="false">
+          <img src="img/heroes/contramestre.webp" width="1280" height="720" alt="">
+          <div class="heroi-corpo"><h3>O Contramestre</h3><p class="papel">Oferenda</p><p>Descarta para agradar o chefinho.</p></div>
+        </button>
+      </div>
+      <article class="ficha luz" aria-live="polite">
+        <img id="ficha-img" src="img/heroes/carrasco.webp" width="1280" height="720" alt="O Carrasco">
+        <div>
+          <p class="kicker" id="ficha-papel">Fratura e sentença</p>
+          <h3 id="ficha-nome">O Carrasco</h3>
+          <p id="ficha-texto">Troca a própria vida por força e deixa o inimigo marcado. Executor de um pacto cinzento, com o cutelo sempre à frente.</p>
+        </div>
+      </article>
+    </div>
+  </section>
 
-<section class="fim">
- <h2>O Abismo está aberto</h2>
- <a class="baixar" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe">Baixar para Windows</a>
-</section>
+  <section id="atos">
+    <div class="largura">
+      <p class="kicker luz" data-i18n="actsKicker">A descida</p>
+      <h2 class="luz" data-i18n="actsTitle">Das ruínas afogadas até a nave.</h2>
+      <p class="lead luz" data-i18n="actsLead">A campanha atravessa três atos. O que parece maldição, aos poucos, mostra outra origem.</p>
+      <div class="grade-atos">
+        <article class="ato luz"><img src="img/acts/ato1.webp" width="1400" height="788" alt=""><div><small data-i18n="a1s">Ato I</small><h3 data-i18n="a1t">Ruínas Afogadas</h3><p data-i18n="a1p">Catacumbas, água parada e o primeiro contato. As três primeiras lutas ensinam o preço de cada carta.</p></div></article>
+        <article class="ato luz"><img src="img/acts/ato2.webp" width="1400" height="788" alt=""><div><small data-i18n="a2s">Ato II</small><h3 data-i18n="a2t">Floresta Amaldiçoada</h3><p data-i18n="a2p">Raízes, pedra partida e uma ilha de destroços. A transformação deixa de ser só rumor.</p></div></article>
+        <article class="ato luz"><img src="img/acts/ato3.webp" width="1400" height="788" alt=""><div><small data-i18n="a3s">Ato III</small><h3 data-i18n="a3t">A Nave</h3><p data-i18n="a3p">O fundo do pacto. Arquitetura antiga, luz fria e o que esperava debaixo do mundo.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="midia">
+    <div class="largura">
+      <p class="kicker luz" data-i18n="mediaKicker">Do jogo</p>
+      <h2 class="luz" data-i18n="mediaTitle">A mesa, a luta e o mercado.</h2>
+      <p class="lead luz" data-i18n="mediaLead">Capturas da versão atual. O trailer entra neste espaço quando o vídeo estiver publicado.</p>
+      <div class="galeria">
+        <button class="quadro luz" type="button" data-full="img/media/combate.webp"><img src="img/media/combate.webp" width="1400" height="788" alt="Luta no cemitério, com o Carrasco e a mão de cartas"><span>Combate</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/pacto.webp"><img src="img/media/pacto.webp" width="1400" height="788" alt="O barqueiro oferece três pactos no Ato 1"><span>Pacto</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/loja.webp"><img src="img/media/loja.webp" width="1400" height="788" alt="Mercado do Abismo, com cartas, relíquias e poções"><span>Mercado</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/cartas.webp"><img src="img/media/cartas.webp" width="1400" height="788" alt="Recompensa de cartas do Ninja"><span>Cartas</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/mapa.webp"><img src="img/media/mapa.webp" width="1400" height="782" alt="Catedral sobre as ruínas afogadas"><span>Ruínas</span></button>
+        <button class="quadro luz" type="button" data-full="img/media/menu.webp"><img src="img/media/menu.webp" width="1280" height="720" alt="Menu principal do Abyssal Covenant"><span>Menu</span></button>
+      </div>
+      <div class="trailer luz" id="trailer"></div>
+    </div>
+  </section>
+
+  <section id="jogar">
+    <div class="largura duas">
+      <div>
+        <p class="kicker luz" data-i18n="playKicker">Versão de teste</p>
+        <h2 class="luz" data-i18n="playTitle">A descida já está aberta no Windows.</h2>
+        <ol class="passos">
+          <li><strong data-i18n="step1">Baixe o launcher</strong><span data-i18n="step1p">Se o Windows avisar que não conhece o programa, use Mais informações e Executar assim mesmo.</span></li>
+          <li><strong data-i18n="step2">Instale e jogue</strong><span data-i18n="step2p">O launcher atualiza o jogo sozinho. Prefere o arquivo direto? Baixe o zip.</span></li>
+          <li><strong data-i18n="step3">Chame o grupo</strong><span data-i18n="step3p">No menu, abra o modo coop. Quem cria a sala manda o código.</span></li>
+        </ol>
+        <div class="acoes">
+          <a class="btn btn-ouro" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar a versão de teste</a>
+          <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalCovenant-Windows.zip" data-i18n="zip">Baixar o zip</a>
+        </div>
+      </div>
+      <aside class="caixa luz">
+        <h3 data-i18n="know">Bom saber</h3>
+        <dl>
+          <dt data-i18n="req">O computador precisa</dt>
+          <dd data-i18n="reqp">Windows de 64 bits, internet e espaço para o jogo, que passa de 900 MB nesta versão de teste.</dd>
+          <dt data-i18n="host">Quem cria a sala</dt>
+          <dd data-i18n="hostp">Se essa pessoa fechar o jogo, a partida termina. Quem cai pode voltar com o mesmo convite.</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="imprensa">
+    <div class="largura">
+      <p class="kicker luz" data-i18n="pressKicker">Imprensa</p>
+      <h2 class="luz" data-i18n="pressTitle">Material para quem for cobrir o lançamento.</h2>
+      <p class="lead luz" data-i18n="pressLead">Logo, capturas e esta página. O kit completo e o contato de imprensa entram quando o dono publicar.</p>
+      <div class="acoes">
+        <a class="btn btn-linha" href="img/logo-abyssal.webp" download data-i18n="pressLogo">Baixar o logo</a>
+        <a class="btn btn-linha" href="#midia" data-i18n="pressShot">Ver as capturas</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="fecho" id="steam">
+    <h2 data-i18n="closeTitle">O Abismo está aberto.</h2>
+    <p data-i18n="closeLead">Coloque o jogo na lista de desejos. A descida começa quando a porta da Steam abrir.</p>
+    <div class="acoes">
+      <a class="btn btn-ouro" data-steam href="#steam"><span data-steam-label>Lista de desejos na Steam</span></a>
+      <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Jogar a versão de teste</a>
+    </div>
+  </section>
 </main>
-<footer class="largura">Um jogo de Guilherme Faccioli e Paulo Serra.</footer>
+
+<footer>
+  <div class="largura rodape">
+    <p data-i18n="footer">Um jogo de Guilherme Faccioli e Paulo Serra.</p>
+    <nav aria-label="Rodapé">
+      <a href="atualizacoes.html" data-i18n="navNotes">Notas</a>
+      <a href="https://github.com/Nave-Alienigena-Game-Hub/abyssal-covenant-jogo">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="lupa">
+  <button class="btn btn-linha fecha" type="button" id="lupa-fecha" data-i18n="close">Fechar</button>
+  <img id="lupa-img" alt="">
+</dialog>
+
+<script src="landing.js?v=2"></script>
 </body>
 </html>
