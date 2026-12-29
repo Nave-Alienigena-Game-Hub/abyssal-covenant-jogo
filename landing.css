@@ -88,6 +88,13 @@ h1,h2,h3{font-family:"Red Hat Display",sans-serif;font-weight:700;text-wrap:bala
 .btn-linha{background:rgba(7,11,20,.45);color:var(--osso);border-color:rgba(243,234,216,.35)}
 .btn-linha:hover{border-color:var(--ouro);color:var(--ouro)}
 .nota{margin-top:1rem;color:var(--nevoa);font-size:.98rem;max-width:34rem}
+.atalho{
+  display:inline-flex;align-items:center;min-height:3rem;
+  color:var(--ouro-claro);text-decoration:underline;text-underline-offset:.2em;
+  font:700 1.05rem/1.2 "Red Hat Display",sans-serif;
+}
+.atalho:hover{color:var(--ouro)}
+.fecho-atalho{margin:1.1rem 0 0}
 .desce{position:absolute;right:max(1.2rem, calc((100% - 1160px)/2));bottom:1.6rem;z-index:2;color:var(--nevoa);text-decoration:none;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
 
 .faixa{border-block:1px solid var(--linha);background:rgba(12,20,36,.72)}

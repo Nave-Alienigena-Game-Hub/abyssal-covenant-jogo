@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&display=swap">
 <link rel="preload" href="img/menu-abismo.webp" as="image">
 <link rel="preload" href="img/logo-abyssal.webp" as="image">
-<link rel="stylesheet" href="landing.css?v=11">
+<link rel="stylesheet" href="landing.css?v=12">
 </head>
 <body>
 <a class="pular" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
@@ -57,7 +57,7 @@
         <p class="frase" data-i18n="tagline">Escolha as cartas e desça, sozinho ou com amigos.</p>
         <div class="acoes">
           <a class="btn btn-ouro" data-steam href="#steam"><span data-steam-label>Steam em breve</span></a>
-          <a class="btn btn-linha" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Baixar a versão de teste</a>
+          <a class="atalho" href="#jogar" data-i18n="howNow">Como jogar agora</a>
         </div>
         <p class="nota" id="nota-steam">A loja da Steam ainda não abriu. Você já pode baixar a versão de teste no Windows.</p>
       </div>
@@ -200,9 +200,7 @@
   <section class="fecho" id="steam">
     <h2 data-i18n="closeTitle">A aventura está quase aí.</h2>
     <p data-i18n="closeLead">A loja da Steam ainda não abriu. Enquanto isso, baixe a versão de teste.</p>
-    <div class="acoes">
-      <a class="btn btn-ouro" href="https://github.com/GuiFaccioli/abyssal-covenant-jogo/releases/latest/download/AbyssalLauncher.exe" data-i18n="play">Baixar a versão de teste</a>
-    </div>
+    <p class="fecho-atalho"><a class="atalho" href="#jogar" data-i18n="howNow">Como jogar agora</a></p>
   </section>
 </main>
 
@@ -210,7 +208,7 @@
   <div class="largura rodape">
     <p>© 2026 Nave Alienigena Gaming Hub</p>
     <nav aria-label="Rodapé">
-      <a href="#jogar" data-i18n="play">Baixar a versão de teste</a>
+      <a href="#jogar" data-i18n="howNow">Como jogar agora</a>
       <a href="atualizacoes.html" data-i18n="navNotes">Novidades</a>
     </nav>
   </div>
@@ -226,6 +224,6 @@
 
 <button class="voltar-topo" type="button" id="voltar-topo" hidden data-i18n-aria="top" aria-label="Voltar ao topo"><span data-i18n="top">Voltar ao topo</span></button>
 
-<script src="landing.js?v=11"></script>
+<script src="landing.js?v=12"></script>
 </body>
 </html>
