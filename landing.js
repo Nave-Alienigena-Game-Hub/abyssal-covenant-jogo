@@ -353,8 +353,16 @@ function paralaxe() {
 
   const parado = () => reduzir.matches || estreito.matches;
 
-  const soltarMarca = () => {
-    if (marca) marca.style.transform = "translate3d(0,0,0)";
+  const medirMarca = () => {
+    if (!marca) return;
+    const antes = marca.style.position;
+    marca.style.position = "static";
+    const topo = marca.getBoundingClientRect().top + scrollY;
+    marca.style.position = antes;
+    hero.style.setProperty("--marca-topo", `${topo}px`);
+  };
+
+  const soltarTexto = () => {
     texto.forEach((el) => {
       el.style.opacity = "1";
       el.style.pointerEvents = "";
@@ -366,7 +374,7 @@ function paralaxe() {
       fundo.style.backgroundSize = "";
       fundo.style.height = "";
       fundo.style.transform = "translate3d(0,0,0)";
-      soltarMarca();
+      soltarTexto();
       return;
     }
     const folga = Math.round(innerHeight * 0.16);
@@ -379,16 +387,13 @@ function paralaxe() {
     pedido = 0;
     if (parado()) {
       fundo.style.transform = "translate3d(0,0,0)";
-      soltarMarca();
-      return;
+    } else {
+      const folga = Math.round(innerHeight * 0.16);
+      const y = Math.min(Math.max(scrollY, 0), hero.offsetHeight);
+      const desloca = Math.min(folga, y * 0.18);
+      fundo.style.transform = `translate3d(0, ${-desloca}px, 0)`;
     }
-    const folga = Math.round(innerHeight * 0.16);
-    const y = Math.min(Math.max(scrollY, 0), hero.offsetHeight);
-    const desloca = Math.min(folga, y * 0.18);
-    fundo.style.transform = `translate3d(0, ${-desloca}px, 0)`;
-    if (!marca) return;
-    marca.style.transform = `translate3d(0, ${y - desloca}px, 0)`;
-    if (!frente) return;
+    if (!marca || !frente) return;
     const vao = frente.getBoundingClientRect().top - marca.getBoundingClientRect().bottom;
     const opacidade = Math.max(0, Math.min(1, vao / 16));
     texto.forEach((el) => {
@@ -403,6 +408,7 @@ function paralaxe() {
 
   const atualizar = () => {
     enquadrar();
+    medirMarca();
     aplicar();
   };
 
