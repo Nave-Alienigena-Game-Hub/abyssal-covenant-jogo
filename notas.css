@@ -37,11 +37,11 @@ h1,h2{font-family:"Red Hat Display",sans-serif;font-weight:700;text-wrap:balance
 }
 .topo-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.4rem;width:min(1160px,100% - 2.5rem)}
 .topo-acoes{display:flex;align-items:center;gap:1rem}
-.marca{display:flex;align-items:center;gap:.7rem;color:var(--osso);text-decoration:none}
+.marca{display:flex;align-items:center;gap:.7rem;color:var(--osso);text-decoration:none;flex-shrink:0}
 .marca img{width:4.4rem;height:auto;mix-blend-mode:lighten}
-.marca span{font:700 1.05rem/1 "Red Hat Display",sans-serif;letter-spacing:.04em}
+.marca span{font:700 1.05rem/1 "Red Hat Display",sans-serif;letter-spacing:.04em;white-space:nowrap}
 .nav{display:flex;align-items:center;gap:1.15rem}
-.nav a{color:var(--osso);text-decoration:none;font-size:1rem;min-height:3rem;display:inline-flex;align-items:center}
+.nav a{color:var(--osso);text-decoration:none;font-size:1rem;min-height:3rem;display:inline-flex;align-items:center;white-space:nowrap;flex-shrink:0}
 .nav a:hover,.nav a[aria-current]{color:var(--ouro)}
 .idioma{display:flex;align-items:center;border:1px solid var(--linha);border-radius:999px;overflow:hidden}
 .idioma-nome{padding:0 .55rem 0 .75rem;color:var(--nevoa);font:700 .78rem/1 system-ui,sans-serif;letter-spacing:.04em}
@@ -71,10 +71,10 @@ li b{font-weight:400;font-size:.92rem;letter-spacing:.04em;text-transform:upperc
 
 footer{padding:2rem 0 5.2rem;color:var(--nevoa);border-top:1px solid var(--linha)}
 .rodape{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;width:min(1160px,100% - 2.5rem)}
-.rodape nav{display:flex;gap:1rem}
+.rodape nav{display:flex;gap:1rem;flex-wrap:wrap}
 .rodape a{color:var(--nevoa);text-decoration:none}
 .rodape a:hover{color:var(--ouro)}
-.rodape a{min-height:3rem;display:inline-flex;align-items:center}
+.rodape a{min-height:3rem;display:inline-flex;align-items:center;white-space:nowrap}
 .voltar-topo{
   position:fixed;right:1rem;bottom:1rem;z-index:9;
   min-height:3rem;padding:.8rem 1rem;border-radius:.4rem;
