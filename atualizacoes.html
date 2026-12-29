@@ -4,151 +4,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Notas de versão do Abyssal Covenant</title>
-<meta name="description" content="O que mudou em cada versão do Abyssal Covenant.">
+<meta name="description" content="O que mudou em cada versão de teste do Abyssal Covenant.">
 <meta property="og:title" content="Notas de versão do Abyssal Covenant">
 <meta property="og:description" content="O que mudou em cada versão de teste.">
 <meta property="og:image" content="https://nave-alienigena-game-hub.github.io/abyssal-covenant-jogo/img/capa-steam.jpg">
-<meta name="theme-color" content="#0a1428">
-<link rel="icon" href="img/logo.webp">
+<meta name="theme-color" content="#070b14">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="estilo.css?v=3">
-<style>
-.abas{position:sticky;top:0;background:rgba(10,20,40,.92);backdrop-filter:blur(8px);padding:.4rem 0}
-.abas ul{align-items:center}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="notas.css?v=1">
 </head>
 <body>
-<nav class="abas" aria-label="Páginas"><ul class="largura">
- <li><a href="./">O jogo</a></li>
- <li><a href="atualizacoes.html" aria-current="page">Notas de versão</a></li>
-</ul></nav>
-<main class="notas largura">
- <h1>Notas de versão</h1>
- <p>O jogo está em teste e muda quase todo dia. Aqui fica o registro do que mudou, um bloco por dia, do mais novo para o mais antigo.</p>
+<a class="pular" href="#conteudo"><span data-pt>Ir para o conteúdo</span><span data-en>Skip to content</span></a>
 
- <article>
-  <header><h2>21 de dezembro</h2><time datetime="2026-12-21">Versões de teste 19 a 24</time></header>
-  <ul>
-   <li><b class="novo">Novo</b>Heroína nova: a Elementalista, já jogável, com um círculo vivo de quatro espíritos e cartas ilustradas.</li>
-   <li><b class="novo">Novo</b>Todas as cartas do Extraterrestre, do Carrasco, as neutras, as maldições e os status ganharam ilustração.</li>
-   <li><b class="novo">Novo</b>Ao vencer ou morrer, o jogo gera um relatório da partida com o que cada inimigo anunciou e o que fez.</li>
-   <li><b class="novo">Novo</b>Mapa com cores por tipo de sala e cursor que muda conforme o herói.</li>
-   <li><b class="melhoria">Melhoria</b>Relíquias, poções, loja e a tela de luta com arte nova.</li>
-   <li><b class="novo">Novo</b>Extraterrestre: contador de Insight e duas cartas de custo 0.</li>
-   <li><b class="melhoria">Melhoria</b>Extraterrestre: equilíbrio revisto. A Dissonância que passa de 6 não se perde mais.</li>
-   <li><b class="melhoria">Melhoria</b>A dica do inimigo mostra o que ele anunciou e fez no turno anterior.</li>
-   <li><b class="melhoria">Melhoria</b>Ícone de Proteção com o número mais fácil de ler.</li>
-   <li><b class="melhoria">Melhoria</b>As listas de cartas das Coleções só rolam quando precisam.</li>
-  </ul>
- </article>
+<header class="topo">
+  <div class="largura topo-inner">
+    <a class="marca" href="./">
+      <img src="img/logo-abyssal.webp" width="920" height="619" alt="">
+      <span>Abyssal Covenant</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span data-pt>Menu</span><span data-en>Menu</span></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="./"><span data-pt>O jogo</span><span data-en>The game</span></a>
+      <a href="atualizacoes.html" aria-current="page"><span data-pt>Notas</span><span data-en>Notes</span></a>
+      <div class="idioma" role="group" aria-label="Idioma">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
 
- <article>
-  <header><h2>20 de dezembro</h2><time datetime="2026-12-20">Versões de teste 9 a 18</time></header>
-  <ul>
-   <li><b class="novo">Novo</b>Gestos novos nas habilidades e nos Poderes, e entradas de luta próprias para os três primeiros heróis.</li>
-   <li><b class="novo">Novo</b>Suporte a monitor ultrawide e mais opções de resolução em janela.</li>
-   <li><b class="novo">Novo</b>Duas cartas do Extraterrestre que gastam Insight e animação para beber ou arremessar poções.</li>
-   <li><b class="melhoria">Melhoria</b>A tecla ESC volta nos menus e telas.</li>
-   <li><b class="melhoria">Melhoria</b>Inimigo que ataca e ganha Proteção no mesmo turno mostra os dois ícones.</li>
-   <li><b class="melhoria">Melhoria</b>Recompensas de ouro e de poção em caixas separadas.</li>
-   <li><b class="melhoria">Melhoria</b>Cartas jogadas em sequência saem uma a uma; se o inimigo já morreu, a carta vai para outro.</li>
-   <li><b class="correcao">Correção</b>Previsão e Interferência agora mudam o número que o inimigo anuncia.</li>
-   <li><b class="novo">Novo</b>Tela de vitória: o herói sai da água e os prêmios abrem um por um, como pacote de cartas. A rara fica por último.</li>
-   <li><b class="novo">Novo</b>Animações de golpe e defesa do Extraterrestre e do Sanguinário.</li>
-   <li><b class="novo">Novo</b>Aba Jogo nas Configurações: ligue ou desligue o medidor de dano, o placar do grupo, a tela que treme e a pergunta antes de descartar.</li>
-   <li><b class="novo">Novo</b>Medidor de dano na partida em grupo: o número fica ao lado da foto de cada um, e quem lidera aparece em dourado. Passe o mouse para ver Proteção e vida perdida.</li>
-   <li><b class="novo">Novo</b>Placar no fim de cada luta em grupo: dano, Proteção e dano sofrido de todo mundo.</li>
-   <li><b class="novo">Novo</b>12 relíquias novas, 4 para cada herói, liberadas desde a primeira partida.</li>
-   <li><b class="novo">Novo</b>A loja sempre oferece uma relíquia do seu herói, enquanto houver uma que você não tenha.</li>
-   <li><b class="novo">Novo</b>Busca na coleção por nome, texto, tipo ou custo, em todos os heróis de uma vez.</li>
-   <li><b class="correcao">Correção</b>Em grupos de 3 ou mais, o mouse não alcançava o aliado logo atrás do seu herói.</li>
-   <li><b class="correcao">Correção</b>Inimigos com muitos efeitos não escondem mais parte deles atrás do botão Encerrar Turno.</li>
-   <li><b class="melhoria">Melhoria</b>A loja explica as palavras do jogo que aparecem na relíquia ou poção, como Frenesi.</li>
-   <li><b class="novo">Novo</b>O mapa muda a cada partida. Cada ato tem 5 elites, 3 lojas, mais fogueiras e muito mais lugares desconhecidos, que podem virar evento, luta, loja ou baú.</li>
-   <li><b class="novo">Novo</b>Baú no meio de cada ato: uma relíquia e ouro para cada jogador.</li>
-   <li><b class="novo">Novo</b>Antes de jogar uma carta que faz descartar, o jogo pergunta. Dá para desistir e para desligar o aviso.</li>
-   <li><b class="melhoria">Melhoria</b>Na hora de descartar, a cena escurece, um texto grande diz quantas cartas faltam e um botão confirma a escolha.</li>
-   <li><b class="correcao">Correção</b>Ao arrastar uma carta de um inimigo para outro, o número do dano acompanha o alvo.</li>
-   <li><b class="melhoria">Melhoria</b>Cartas que sacrificam PV agora dizem que é a vida atual, e que o sacrifício nunca mata.</li>
-   <li><b class="melhoria">Melhoria</b>Partidas com 3 ou mais jogadores ficaram mais difíceis: os inimigos têm mais vida e batem mais forte. Jogar sozinho ou em dupla não muda.</li>
-   <li><b class="melhoria">Melhoria</b>Com 4 ou 5 jogadores, o inimigo comum que vinha sozinho no primeiro ato agora vem em dupla.</li>
-   <li><b class="melhoria">Melhoria</b>Na luta com 3 ou mais jogadores, a câmera se afasta. Os personagens ficam menores, mais ao centro, e ninguém some atrás do painel do grupo.</li>
-   <li><b class="novo">Novo</b>Launcher: instala o jogo, atualiza sozinho e abre. Você não precisa mais baixar o zip a cada versão.</li>
-   <li><b class="novo">Novo</b>Partidas com até 5 jogadores. Em 5, todos ganham o dobro de experiência.</li>
-   <li><b class="novo">Novo</b>Baralho, relíquias e poções à vista também no mapa. Clique no baralho para ler suas cartas antes de escolher o caminho.</li>
-   <li><b class="novo">Novo</b>Opção de evento que dá uma carta mostra a carta inteira quando você passa o mouse. As cartas liberadas no fim da partida também.</li>
-   <li><b class="novo">Novo</b>Passe o mouse em um aliado para ver a vida, os efeitos, as relíquias e as poções dele. No painel do grupo, clique para ver o baralho.</li>
-   <li><b class="novo">Novo</b>Caiu ou fechou o jogo no meio da partida em grupo? Entre de novo com o mesmo convite e volte para o seu lugar.</li>
-   <li><b class="melhoria">Melhoria</b>Um sinal verde aparece em cima de quem já terminou o turno.</li>
-   <li><b class="melhoria">Melhoria</b>Cursor novo, em forma de manopla.</li>
-   <li><b class="melhoria">Melhoria</b>O campo do nick mostra a regra antes e não aceita espaço.</li>
-   <li><b class="correcao">Correção</b>Inimigos que invocam ajudantes não perdem mais o turno quando o campo está cheio: eles usam outro golpe.</li>
-   <li><b class="correcao">Correção</b>Depois do login com Google, a aba do navegador se fecha sozinha.</li>
-   <li><b class="correcao">Correção</b>Ao melhorar uma carta em evento ou lugar místico, a lista não pula mais para o topo.</li>
-   <li><b class="novo">Novo</b>A derrota virou uma cena: o Abismo sobe, leva o seu herói e guarda a lembrança da partida.</li>
-   <li><b class="melhoria">Melhoria</b>Passe o mouse em uma relíquia ou poção para ler em letra grande o que ela faz e o que significa cada palavra do jogo.</li>
-   <li><b class="melhoria">Melhoria</b>Clicar em uma poção agora pergunta se você quer usar ou descartar.</li>
-   <li><b class="melhoria">Melhoria</b>As descrições das relíquias e das poções foram reescritas para ficar mais claras.</li>
-   <li><b class="melhoria">Melhoria</b>O menu avisa quando há versão nova ou quando não deu para verificar. Clique no aviso para atualizar.</li>
-   <li><b class="correcao">Correção</b>A Corrente Partida dizia dar energia todo turno. O certo é a cada 3 turnos.</li>
-  </ul>
- </article>
+<main class="notas largura" id="conteudo">
+  <p class="kicker"><span data-pt>Diário da descida</span><span data-en>Descent log</span></p>
+  <h1><span data-pt>Notas de versão</span><span data-en>Patch notes</span></h1>
+  <p class="lead"><span data-pt>O teste segue aberto. Aqui está o que mudou na experiência, do mais novo para o mais antigo.</span><span data-en>The test build is still open. Here is what changed in the experience, newest first.</span></p>
 
- <article>
-  <header><h2>19 de dezembro</h2><time datetime="2026-12-19">Versões de teste 7 e 8</time></header>
-  <ul>
-   <li><b class="melhoria">Melhoria</b>Menu, loja, eventos, lugares místicos e Coleções foram redesenhados, com letras maiores e menos caixas.</li>
-   <li><b class="melhoria">Melhoria</b>Nos eventos, o que você perde aparece em vermelho e o que ganha, em verde.</li>
-   <li><b class="novo">Novo</b>Configurações de vídeo: tela cheia, tamanho da janela e limite de quadros. O som ganhou um volume geral.</li>
-   <li><b class="novo">Novo</b>Escolha um nick e guarde seu progresso na conta Google. Continua opcional.</li>
-   <li><b class="correcao">Correção</b>Três lugares místicos abriam sem o desenho.</li>
-   <li><b class="melhoria">Melhoria</b>Jogar com amigos agora fica no menu do próprio jogo. Não há mais um arquivo separado para abrir.</li>
-   <li><b class="novo">Novo</b>Entre com a sua conta Google pelo menu. É opcional.</li>
-  </ul>
- </article>
+  <article>
+    <header><h2><span data-pt>29 de dezembro</span><span data-en>December 29</span></h2><time datetime="2026-12-29"><span data-pt>Depois da versão 68</span><span data-en>After test build 68</span></time></header>
+    <ul>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>As dicas da barra superior abrem abaixo dos ícones e deixam os menus à vista.</span><span data-en>Tips on the top bar open below the icons and leave the menus in view.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>A página do jogo ganhou a arte atual, os seis heróis e os três atos.</span><span data-en>The game page now shows the current art, all six heroes, and the three acts.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Os títulos da página passaram a usar Red Hat Display.</span><span data-en>Page headings now use Red Hat Display.</span></li>
+    </ul>
+  </article>
 
- <article>
-  <header><h2>18 de dezembro</h2><time datetime="2026-12-18">Versões de teste 5 e 6</time></header>
-  <ul>
-   <li><b class="novo">Novo</b>Coleções, no menu: veja todas as cartas de cada classe, as relíquias e as poções, e o que falta para liberar cada uma.</li>
-   <li><b class="correcao">Correção</b>As cartas que gastam Hemorragia agora dizem isso durante a luta.</li>
-   <li><b class="novo">Novo</b>Cada herói tem o próprio nível. Jogue com ele para liberar cartas novas dele.</li>
-   <li><b class="novo">Novo</b>Jogar com qualquer herói libera relíquias, poções, cartas neutras e eventos para todos.</li>
-   <li><b class="novo">Novo</b>Quanto mais longe você vai na partida, mais experiência ganha.</li>
-   <li><b class="novo">Novo</b>Jogar em grupo dá mais experiência: +25% com 2 jogadores, +50% com 3 e +75% com 4.</li>
-   <li><b class="melhoria">Melhoria</b>No coop, cada jogador começa com o baralho inicial e só encontra o que já liberou.</li>
-   <li><b class="melhoria">Melhoria</b>Mapa com papel novo para cada ato, fundo e entrada novos.</li>
-   <li><b class="correcao">Correção</b>A derrota em grupo agora mostra a experiência que você ganhou.</li>
-  </ul>
- </article>
+  <article>
+    <header><h2><span data-pt>28 de dezembro</span><span data-en>December 28</span></h2><time datetime="2026-12-28"><span data-pt>Versões de teste 66 a 68</span><span data-en>Test builds 66 to 68</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Modo Nightmare: a campanha inteira com o baralho que você montou, contra inimigos bem mais fortes.</span><span data-en>Nightmare mode: the full campaign with the deck you built, against much stronger enemies.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Tela Baralhos, para montar o baralho de 40 cartas usado no Nightmare e no duelo.</span><span data-en>A Decks screen, for building the 40-card deck used in Nightmare and in duels.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>A loja do primeiro ato virou um lugar: o mercador recebe o grupo e a compra acontece numa prateleira pintada.</span><span data-en>The first-act shop is now a place: the merchant greets the party, and buying happens on a painted shelf.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>As relíquias brilham quando entram em ação na luta.</span><span data-en>Relics glow when they act in combat.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>As cartas do Sanguinário ganharam moldura preta com detalhes vermelhos, mais fácil de ler.</span><span data-en>Sanguinary cards gained a black frame with red details that is easier to read.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Menus, caixas de descrição e o botão de encerrar o turno ficaram mais claros.</span><span data-en>Menus, description boxes, and the end-turn button are clearer.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Na partida em grupo, a loja e a escolha de herói acompanham a tela nova.</span><span data-en>In a group run, the shop and hero select now follow the new screens.</span></li>
+    </ul>
+  </article>
 
- <article>
-  <header><h2>17 de dezembro</h2><time datetime="2026-12-17">Versões de teste 1 a 4</time></header>
-  <ul>
-   <li><b class="novo">Novo</b>Primeira versão para baixar, com partidas de 1 a 4 jogadores pela internet.</li>
-   <li><b class="novo">Novo</b>O jogo se atualiza sozinho: ao abrir, baixa a versão nova e reabre. Quem tem a versão 2 ou anterior baixa pelo site só uma última vez.</li>
-   <li><b class="novo">Novo</b>Mapa em pergaminho, da entrada até o chefe. Role com a roda do mouse.</li>
-   <li><b class="novo">Novo</b>Passe o mouse em uma carta para ver o que está mudando nela.</li>
-   <li><b class="novo">Novo</b>Volume da música e dos efeitos dentro da partida, na engrenagem do canto.</li>
-   <li><b class="novo">Novo</b>Lugares místicos ganharam ilustração própria.</li>
-   <li><b class="melhoria">Melhoria</b>Custo da carta em vermelho quando encarece e em verde quando barateia.</li>
-   <li><b class="melhoria">Melhoria</b>A caixa da carta explica Descartar e Exaurir, e as maldições, como o Fardo do Pecador, dizem de onde vieram.</li>
-   <li><b class="melhoria">Melhoria</b>Os efeitos explicam o que fazem com o número da hora, sem precisar de Alt.</li>
-   <li><b class="melhoria">Melhoria</b>Relíquias mostram a contagem até ativar.</li>
-   <li><b class="melhoria">Melhoria</b>Efeitos escondidos, como a rede da Mergulhadora de Ouro, aparecem junto do herói.</li>
-   <li><b class="melhoria">Melhoria</b>Na loja, clicar no item já compra, e o botão verde Avançar, à direita, leva de volta ao mapa.</li>
-   <li><b class="melhoria">Melhoria</b>Nos eventos, a barra de cima com baralho, equipamentos e poções continua à mostra.</li>
-   <li><b class="melhoria">Melhoria</b>Barra de rolagem ao escolher carta nos eventos.</li>
-   <li><b class="melhoria">Melhoria</b>A sala do coop já vem com o seu nome preenchido.</li>
-   <li><b class="melhoria">Melhoria</b>O número da versão aparece no canto do menu.</li>
-   <li><b class="correcao">Correção</b>Efeitos do inimigo não saem mais da tela.</li>
-   <li><b class="correcao">Correção</b>O dano escrito na carta bate com o dano de verdade.</li>
-   <li><b class="correcao">Correção</b>A sala avisa quando alguém está em outra versão.</li>
-   <li><b class="correcao">Correção</b>No Ato 2 com 4 jogadores, os heróis de trás pisam no chão.</li>
-   <li><b class="correcao">Correção</b>O Sanguinário paga com vida as escolhas de evento, como todo mundo.</li>
-  </ul>
- </article>
+  <article>
+    <header><h2><span data-pt>27 de dezembro</span><span data-en>December 27</span></h2><time datetime="2026-12-27"><span data-pt>Versões de teste 59 a 65</span><span data-en>Test builds 59 to 65</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Duelo 1 contra 1: dois jogadores montam um baralho de 40 cartas e lutam, cada um com 500 de vida e a relíquia inicial do herói.</span><span data-en>One-on-one duel: two players build a 40-card deck and fight, each with 500 health and the hero's starting relic.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>No duelo, o turno do rival aparece em tempo real, com prévia do baralho e retratos novos.</span><span data-en>In a duel, the rival's turn plays out live, with a deck preview and new portraits.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Na floresta do segundo ato, a luta final pode ser contra a Lanterna Pálida ou o Titereiro de Micélio.</span><span data-en>In the second-act forest, the final fight can be against the Pale Lantern or the Mycelium Puppeteer.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>A interface da luta muda com o ato, e o mapa pode ser aberto só para olhar, mesmo no combate.</span><span data-en>The combat interface changes with the act, and the map can be opened just to look, even during a fight.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Uma pedra no topo da carta mostra a raridade: verde, azul ou dourada.</span><span data-en>A gem at the top of the card shows rarity: green, blue, or gold.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>As Coleções ganharam filtros por tipo, custo, raridade, palavra e ordem.</span><span data-en>Collections gained filters for type, cost, rarity, keyword, and order.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Seis classes ganharam moldura nova, e as maldições de chefe têm a própria moldura.</span><span data-en>Six classes gained new card frames, and boss curses have a frame of their own.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>No grupo, o número anunciado pelo inimigo e as animações dos aliados acompanham a luta com mais clareza.</span><span data-en>In a group, the number an enemy announces and the allies' animations follow the fight more clearly.</span></li>
+    </ul>
+  </article>
+
+  <article>
+    <header><h2><span data-pt>26 de dezembro</span><span data-en>December 26</span></h2><time datetime="2026-12-26"><span data-pt>Versões de teste 53 a 58</span><span data-en>Test builds 53 to 58</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>No fim do primeiro ato, o grupo escolhe o segundo caminho: a Ilha do Dízimo ou a Floresta Amaldiçoada.</span><span data-en>At the end of the first act, the party chooses the second path: the Tithe Island or the Cursed Forest.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>O primeiro ato termina contra a Matriarca da Cisterna ou contra A Carapaça.</span><span data-en>The first act ends against the Cistern Matriarch or the Carapace.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>36 cartas novas do Contramestre e 10 do Ninja.</span><span data-en>36 new Boatswain cards and 10 new Ninja cards.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>A loja ganhou mercador novo, quatro cenários e a descrição do item ao lado da compra.</span><span data-en>The shop gained a new merchant, four settings, and the item description beside the purchase.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Eventos, lugares místicos e os pactos dos atos 2 e 3 ganharam cenas próprias em tela larga.</span><span data-en>Events, mystic places, and the pacts of acts 2 and 3 gained their own wide scenes.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>O combate ficou mais fácil de acompanhar: o dano aparece maior, a vida desce golpe a golpe e o escudo anima ao subir.</span><span data-en>Combat is easier to follow: damage reads larger, health drops hit by hit, and block animates as it rises.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Ao abrir o jogo, uma vinheta curta apresenta a Nave Alienígena. Qualquer tecla pula.</span><span data-en>Opening the game plays a short Nave Alienígena vignette. Any key skips it.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Passar o mouse numa carta, fora da mão, mostra o significado das palavras do jogo.</span><span data-en>Hovering a card outside the hand shows what the game's keywords mean.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>As Coleções mostram os heróis em medalhões, e a carta cresce com suavidade sob o mouse.</span><span data-en>Collections show heroes as medallions, and a card grows smoothly under the pointer.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>O download ficou menor, e a carta melhorada ganhou moldura de metal.</span><span data-en>The download is smaller, and an upgraded card gained a metal frame.</span></li>
+    </ul>
+  </article>
+
+  <article>
+    <header><h2><span data-pt>25 de dezembro</span><span data-en>December 25</span></h2><time datetime="2026-12-25"><span data-pt>Versões de teste 47 a 52</span><span data-en>Test builds 47 to 52</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>A Carapaça entra como segundo chefe do primeiro ato.</span><span data-en>The Carapace arrives as the second boss of the first act.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>51 cartas novas do Ninja, de Sangramento e de Shuriken. O custo em shuriken aparece num selo próprio.</span><span data-en>51 new Ninja cards, for Bleed and Shuriken. Shuriken cost appears on its own seal.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>A escolha de herói passou a ser uma cena em tela cheia, com uma história curta. Os botões ficam abaixo da arte.</span><span data-en>Hero select is now a full-screen scene with a short story. The buttons sit below the art.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>O menu inicial ganhou fundo, logo e navegação novos.</span><span data-en>The main menu gained a new backdrop, logo, and navigation.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>A virada de ato ganhou uma cinemática.</span><span data-en>The turn between acts gained a cinematic.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>As cartas do Contramestre ganharam ilustração, moldura própria e arte de mar nas cartas de descarte.</span><span data-en>Boatswain cards gained illustrations, their own frames, and sea art on discard cards.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>O descarte aparece numa plaquinha junto da mão.</span><span data-en>Discarding now happens on a small plate beside the hand.</span></li>
+    </ul>
+  </article>
+
+  <article>
+    <header><h2><span data-pt>24 de dezembro</span><span data-en>December 24</span></h2><time datetime="2026-12-24"><span data-pt>Versões de teste 41 a 46</span><span data-en>Test builds 41 to 46</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>20 poções novas, e as 20 anteriores com arte refeita.</span><span data-en>20 new potions, and the previous 20 with redrawn art.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Os inimigos ganharam arte nova e movimento próprio na luta.</span><span data-en>Enemies gained new art and their own motion in combat.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>As 74 cartas do Contramestre e 20 cartas do Ninja ganharam ilustração.</span><span data-en>All 74 Boatswain cards and 20 Ninja cards gained illustrations.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>O Ninja ganhou 5 relíquias exclusivas, com ícone próprio.</span><span data-en>The Ninja gained 5 exclusive relics, each with its own icon.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Dá para abrir o mapa em qualquer tela de escolha, sem perder o que já estava decidido.</span><span data-en>The map can be opened from any choice screen without losing a decision already made.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>As relíquias trocaram os ícones provisórios por arte final. O custo de energia da carta ficou mais claro.</span><span data-en>Relics traded placeholder icons for finished art. Card energy cost is easier to read.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>O launcher abre o jogo sozinho quando a instalação termina.</span><span data-en>The launcher opens the game on its own when the install finishes.</span></li>
+    </ul>
+  </article>
+
+  <article>
+    <header><h2><span data-pt>23 de dezembro</span><span data-en>December 23</span></h2><time datetime="2026-12-23"><span data-pt>Versões de teste 35 a 40</span><span data-en>Test builds 35 to 40</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>O Contramestre entrou como herói jogável.</span><span data-en>The Boatswain joined as a playable hero.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>O Ninja entrou como herói jogável, com pilhas de carta em jade e mira própria.</span><span data-en>The Ninja joined as a playable hero, with jade card piles and his own targeting.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>O Extraterrestre ganhou visual novo: orbe de energia, asa de cristais e retrato na escolha de herói.</span><span data-en>The Extraterrestrial gained a new look: an energy orb, a crystal wing, and a portrait on hero select.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Se o anfitrião cair, o grupo pode retomar a partida salva.</span><span data-en>If the host drops, the group can resume the saved run.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Dá para rever uma partida solo dentro do jogo.</span><span data-en>A solo run can be watched again inside the game.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>A Elementalista ganhou marcas rúnicas e fogo selvagem com direção. A espada do Carrasco se abre conforme o Ímpeto.</span><span data-en>The Elementalist gained rune marks and directional wildfire. The Executioner's sword opens with Impetus.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>A tela cheia oferece mais resoluções, e a imagem deixa de esticar.</span><span data-en>Fullscreen offers more resolutions, and the image no longer stretches.</span></li>
+    </ul>
+  </article>
+
+  <article>
+    <header><h2><span data-pt>22 de dezembro</span><span data-en>December 22</span></h2><time datetime="2026-12-22"><span data-pt>Versões de teste 28 a 34</span><span data-en>Test builds 28 to 34</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>A Elementalista chegou com o kit completo: 40 cartas, missões de encarnação e relíquias exclusivas.</span><span data-en>The Elementalist arrived with a full kit: 40 cards, incarnation quests, and exclusive relics.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Uma leva grande de conteúdo: 195 relíquias e 212 cartas novas, já liberadas no teste.</span><span data-en>A large content drop: 195 relics and 212 new cards, already unlocked in the test.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>As cartas restantes ganharam ilustração final, e o giro das recompensas foi reequilibrado.</span><span data-en>The remaining cards gained final illustrations, and reward rolls were rebalanced.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Cada herói ganhou interface própria na luta, e a loja foi redesenhada.</span><span data-en>Each hero gained their own combat interface, and the shop was redesigned.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>O mapa posiciona melhor as lojas. As descrições das cartas passaram a usar Red Hat Display.</span><span data-en>The map places shops more carefully. Card descriptions now use Red Hat Display.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Dá para abandonar a partida pela engrenagem.</span><span data-en>A run can be abandoned from the gear menu.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>O launcher baixa só o que mudou. Depois do chefe final, a vitória aparece direto.</span><span data-en>The launcher downloads only what changed. After the final boss, victory appears directly.</span></li>
+    </ul>
+  </article>
+
+  <article>
+    <header><h2><span data-pt>21 de dezembro</span><span data-en>December 21</span></h2><time datetime="2026-12-21"><span data-pt>Versões de teste 19 a 24</span><span data-en>Test builds 19 to 24</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>A Elementalista entrou como heroína jogável, com um círculo vivo de quatro espíritos.</span><span data-en>The Elementalist joined as a playable hero, with a living circle of four spirits.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Cartas do Extraterrestre, do Carrasco, as neutras, as maldições e os status ganharam ilustração.</span><span data-en>Extraterrestrial, Executioner, neutral, curse, and status cards gained illustrations.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Ao fim da partida, um relatório mostra o que cada inimigo anunciou e o que fez.</span><span data-en>At the end of a run, a report shows what each enemy announced and what it did.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Relíquias, poções, loja e a tela de luta ganharam arte nova. O mapa usa cores por tipo de sala.</span><span data-en>Relics, potions, the shop, and the combat screen gained new art. The map uses colors by room type.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>O Extraterrestre ganhou contador de Insight, duas cartas de custo 0 e equilíbrio revisto.</span><span data-en>The Extraterrestrial gained an Insight counter, two 0-cost cards, and a revised balance.</span></li>
+    </ul>
+  </article>
+
+  <article>
+    <header><h2><span data-pt>20 de dezembro</span><span data-en>December 20</span></h2><time datetime="2026-12-20"><span data-pt>Versões de teste 9 a 18</span><span data-en>Test builds 9 to 18</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Launcher: instala o jogo, atualiza sozinho e abre.</span><span data-en>Launcher: it installs the game, updates itself, and opens it.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Partidas com até 5 jogadores. Em 5, todos ganham o dobro de experiência.</span><span data-en>Runs for up to 5 players. With 5, everyone earns double experience.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>O mapa muda a cada partida, com elites, lojas, fogueiras, baú e lugares desconhecidos.</span><span data-en>The map changes every run, with elites, shops, campfires, a chest, and unknown places.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>12 relíquias novas, busca na coleção e placar de dano no grupo.</span><span data-en>12 new relics, collection search, and a group damage board.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Grupos de 3 ou mais enfrentam inimigos mais fortes, e a câmera se afasta para caber todo mundo.</span><span data-en>Groups of 3 or more face stronger enemies, and the camera pulls back so everyone fits.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>A vitória virou uma cena, e a derrota também: o Abismo leva o herói e guarda a lembrança da partida.</span><span data-en>Victory became a scene, and so did defeat: the Abyss takes the hero and keeps the memory of the run.</span></li>
+    </ul>
+  </article>
+
+  <article>
+    <header><h2><span data-pt>19 de dezembro</span><span data-en>December 19</span></h2><time datetime="2026-12-19"><span data-pt>Versões de teste 7 e 8</span><span data-en>Test builds 7 and 8</span></time></header>
+    <ul>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Menu, loja, eventos, lugares místicos e Coleções foram redesenhados, com letras maiores.</span><span data-en>Menu, shop, events, mystic places, and Collections were redesigned, with larger type.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Configurações de vídeo e volume geral. O nick e o progresso podem ficar na conta Google, se você quiser.</span><span data-en>Video settings and a master volume. Nickname and progress can stay on a Google account, if you want.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Jogar com amigos ficou no menu do próprio jogo.</span><span data-en>Playing with friends now lives in the game's own menu.</span></li>
+    </ul>
+  </article>
+
+  <article>
+    <header><h2><span data-pt>18 de dezembro</span><span data-en>December 18</span></h2><time datetime="2026-12-18"><span data-pt>Versões de teste 5 e 6</span><span data-en>Test builds 5 and 6</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Coleções, no menu: cartas, relíquias e poções, e o que falta para liberar cada uma.</span><span data-en>Collections, in the menu: cards, relics, and potions, and what is still locked.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Cada herói tem o próprio nível. Jogar em grupo dá mais experiência.</span><span data-en>Each hero has their own level. Group play grants more experience.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>O mapa ganhou papel novo para cada ato, com fundo e entrada novos.</span><span data-en>The map gained new paper for each act, with a new backdrop and entrance.</span></li>
+    </ul>
+  </article>
+
+  <article>
+    <header><h2><span data-pt>17 de dezembro</span><span data-en>December 17</span></h2><time datetime="2026-12-17"><span data-pt>Versões de teste 1 a 4</span><span data-en>Test builds 1 to 4</span></time></header>
+    <ul>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>Primeira versão para baixar, com partidas pela internet.</span><span data-en>First downloadable build, with online runs.</span></li>
+      <li><b class="novo"><span data-pt>Novo</span><span data-en>New</span></b><span data-pt>O jogo passou a se atualizar sozinho, e o mapa virou um pergaminho da entrada até o chefe.</span><span data-en>The game began updating itself, and the map became a scroll from the entrance to the boss.</span></li>
+      <li><b class="melhoria"><span data-pt>Melhoria</span><span data-en>Improved</span></b><span data-pt>Cartas, efeitos e relíquias passaram a explicar o que fazem durante a partida.</span><span data-en>Cards, effects, and relics began explaining what they do during a run.</span></li>
+    </ul>
+  </article>
 </main>
-<footer class="largura">Um jogo de Guilherme Faccioli e Paulo Serra.</footer>
+
+<footer>
+  <div class="largura rodape">
+    <p><span data-pt>Um jogo de Guilherme Faccioli e Paulo Serra.</span><span data-en>A game by Guilherme Faccioli and Paulo Serra.</span></p>
+    <nav aria-label="Rodapé">
+      <a href="./"><span data-pt>O jogo</span><span data-en>The game</span></a>
+      <a href="https://github.com/Nave-Alienigena-Game-Hub/abyssal-covenant-jogo">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="notas.js?v=1"></script>
 </body>
 </html>
