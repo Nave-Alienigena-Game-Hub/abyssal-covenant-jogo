@@ -162,8 +162,27 @@ const TEXTOS = {
 };
 
 const GALERIA = {
-  pt: ["Combate", "Pacto", "Mercado", "Cartas", "Mapa", "Menu"],
-  en: ["Combat", "Pact", "Market", "Cards", "Map", "Menu"]
+  pt: ["Combate", "Conheça o mercador do abismo", "Mercado", "Cartas", "Mapa", "Menu"],
+  en: ["Combat", "Meet the abyss merchant", "Market", "Cards", "Map", "Menu"]
+};
+
+const GALERIA_ALT = {
+  pt: [
+    "Luta no cemitério, com o Carrasco e a mão de cartas",
+    "Conheça o mercador do abismo",
+    "Mercado do Abismo: compre cartas, relíquias e poções",
+    "Recompensa de cartas do Ninja",
+    "Mapa do Ato I: escolha seu caminho entre lutas, tesouros e lojas",
+    "Menu principal do Abyssal Covenant"
+  ],
+  en: [
+    "A fight in the graveyard, with the Executioner and a hand of cards",
+    "Meet the abyss merchant",
+    "Abyss Market: buy cards, relics, and potions",
+    "The Ninja's card reward",
+    "Act I map: choose your path among fights, treasures, and shops",
+    "Abyssal Covenant main menu"
+  ]
 };
 
 const HEROIS = {
@@ -217,6 +236,7 @@ function aplicarIdioma(lang) {
     btn.querySelector(".heroi-corpo p:last-child").textContent = dados[2];
   });
   $$(".quadro span").forEach((el, i) => { if (GALERIA[lang][i]) el.textContent = GALERIA[lang][i]; });
+  $$(".quadro img").forEach((el, i) => { if (GALERIA_ALT[lang][i]) el.alt = GALERIA_ALT[lang][i]; });
   const ativo = $(".heroi[aria-pressed='true']");
   if (ativo) mostrarHeroi(ativo.dataset.heroi, lang);
   localStorage.setItem("abyssal-lang", lang);
