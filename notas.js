@@ -4,7 +4,7 @@ const nav = document.querySelector(".nav");
 
 function aplicar(lang) {
   document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
-  document.title = lang === "en" ? "Abyssal Covenant patch notes" : "Notas de versão do Abyssal Covenant";
+  document.title = lang === "en" ? "What's new in Abyssal Covenant" : "Novidades do Abyssal Covenant";
   botoes.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang)));
   localStorage.setItem("abyssal-lang", lang);
 }
